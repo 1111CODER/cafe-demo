@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="resto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Restaurant Ortachala · რესტორანი, თბილისი</title>
+<meta name="description" content="Restaurant Ortachala (რესტორანი ორთაჭალა) — ქართული სამზარეულოს რესტორანი თბილისში. მენიუ, ფოტოები, შეფასებები, მაგიდის დაჯავშნა.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Georgian:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Стиль «меню ресторана» (не как у автосервисов): арочное фото, засечные заголовки по центру, меню на бумажной карте с точками до цены, отзывы-цитаты, прямоугольные кнопки.
+   data-theme="resto" — ресторан (тёмный с золотом), data-theme="cafe" — кафе/кофейня/пекарня (сливочный, бордовый, горчичный). */
+:root{--max:1140px;--serif:"Cormorant Garamond","Noto Serif Georgian",Georgia,serif;--sans:"Noto Sans Georgian","Noto Sans",system-ui,sans-serif}
+[data-theme="resto"]{--bg:#1b1416;--bg2:#221a1c;--ink:#f2e8d8;--muted:#b9a993;--line:#3e3032;--gold:#c8a15a;--gold-ink:#1b1416;--paper:#f5eddd;--paper-ink:#2a1d18;--paper-muted:#7d6a5b;--paper-line:#d9c7a7;--wine:#7a2533}
+[data-theme="cafe"]{--bg:#f7f0e3;--bg2:#f1e6d2;--ink:#2b1a17;--muted:#7a625a;--line:#e1cfb3;--gold:#b8862b;--gold-ink:#fff;--paper:#fffdf8;--paper-ink:#2b1a17;--paper-muted:#7a625a;--paper-line:#e8d8bd;--wine:#7b1e2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.sc{font:600 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:12px;margin:16px auto}
+.orn::before,.orn::after{content:"";height:1px;width:56px;background:currentColor;opacity:.6}
+.note{color:var(--muted);font-size:13px}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font:italic 600 28px/1 var(--serif);color:var(--gold);text-decoration:none;flex:1}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--gold)}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px/1 var(--sans);letter-spacing:.1em;padding:8px 7px;cursor:pointer;border-bottom:1.5px solid transparent}
+.lang button[aria-pressed="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* первый экран: текст + арочное фото */
+.hero{padding:34px 0 46px}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.hero-text{text-align:center}
+.hero h1{font:italic 600 clamp(52px,13vw,104px)/.95 var(--serif);color:var(--ink);margin:10px 0 0}
+.alt-name{font:500 20px/1.4 "Noto Serif Georgian",serif;color:var(--muted);margin-top:4px}
+.facts{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 0;font-size:14px}
+.stars{color:var(--gold);letter-spacing:1px}
+.open{display:inline-flex;align-items:center;gap:7px}
+.open i{width:7px;height:7px;border-radius:50%;background:#6fcf8f}
+.open.closed i{background:#e0a050}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:2px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);cursor:pointer;background:none;color:var(--ink)}
+.btn:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
+.btn-gold:hover{background:color-mix(in srgb,var(--gold) 88%,#fff)}
+.hero-pic{position:relative;max-width:440px;width:86%;margin:0 auto}
+.hero-pic::before{content:"";position:absolute;inset:-12px -12px 12px 12px;border:1px solid var(--gold);border-radius:999px 999px 0 0;opacity:.7}
+.hero-pic img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:999px 999px 0 0}
+
+section{padding:70px 0}
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(38px,6vw,56px);margin-top:8px}
+.head .note{margin-top:2px}
+
+/* меню: бумажная карта */
+.popular{text-align:center;font:italic 500 20px/1.6 var(--serif);color:var(--muted);max-width:760px;margin:0 auto 30px}
+.popular b{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;font-style:normal}
+.popular span:not(:last-child)::after{content:" · ";color:var(--gold)}
+.paper{background:var(--paper);color:var(--paper-ink);max-width:820px;margin:0 auto;padding:26px 20px 30px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.paper::before{content:"";position:absolute;inset:8px;border:1px solid var(--paper-line);pointer-events:none}
+.tabs{display:flex;gap:4px 18px;overflow-x:auto;justify-content:flex-start;padding:4px 6px 12px;margin-bottom:6px;border-bottom:1px solid var(--paper-line);scrollbar-width:none;position:relative}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:var(--paper-muted);font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--wine);border-bottom-color:var(--wine)}
+.panel{padding:6px 6px 0;position:relative}
+.panel[hidden]{display:none}
+.panel-head{text-align:center;padding:16px 0 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.panel-head .note{color:var(--paper-muted);font-style:italic}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.item b{font:600 21px/1.25 var(--serif)}
+.item i{flex:1;min-width:14px;border-bottom:1.5px dotted var(--paper-line);transform:translateY(-5px)}
+.price{font:700 20px/1 var(--serif);color:var(--wine);white-space:nowrap}
+.ask{font-size:12px;color:var(--paper-muted);white-space:nowrap}
+.demo-tag{display:inline-block;font:600 11px/1.4 var(--sans);color:var(--paper-muted);border:1px dashed var(--paper-muted);padding:2px 8px}
+.qr-box{display:grid;gap:18px;align-items:center;justify-items:center;text-align:center;max-width:820px;margin:28px auto 0;padding:24px;border:1px solid var(--line)}
+.qr-box h3{font-size:30px}
+.qr-box p{margin:8px 0 16px;color:var(--muted);max-width:460px}
+.qr{background:#fff;padding:10px;width:156px;height:156px;display:grid;place-items:center;color:#555;font-size:12px}
+.qr svg{width:100%;height:100%}
+
+/* удобства: список */
+.attrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:900px;margin:0 auto}
+.attr{display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.attr svg{flex:none;color:var(--gold)}
+@media(max-width:560px){.attrs{grid-template-columns:1fr}}
+
+/* галерея: колонки */
+#gallery{background:var(--bg2)}
+.gallery{columns:2;column-gap:10px}
+.gallery img{width:100%;height:auto;margin:0 0 10px;break-inside:avoid}
+
+/* отзывы-цитаты */
+.reviews{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.rev{flex:0 0 86%;scroll-snap-align:start;padding:6px 4px;display:flex;flex-direction:column}
+.rev::before{content:"\201C";font:600 70px/.7 var(--serif);color:var(--gold);height:34px}
+.rev p{margin:6px 0 12px;font:italic 500 19px/1.5 var(--serif);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.rev.open p{display:block}
+.rev .more{align-self:flex-start;background:none;border:0;color:var(--gold);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:0 0 12px;cursor:pointer}
+.rev footer{margin-top:auto;display:flex;gap:10px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rev footer .stars{letter-spacing:0;font-size:12px}
+.lang-pill{border:1px solid var(--line);padding:3px 6px;letter-spacing:.08em}
+
+.example{max-width:820px;margin:0 auto;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--muted)}
+.example h3{font-size:24px;color:var(--ink)}
+.example ul{list-style:none;margin:10px 0 0;padding:0}
+.example li{display:inline}
+.example li:not(:last-child)::after{content:" · "}
+
+/* контакты */
+.info{display:grid;gap:22px;align-items:stretch}
+.card{border:1px solid var(--line);padding:24px;text-align:center}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row span{display:block}
+.row span:first-child{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.row span:last-child{font:500 20px/1.35 var(--serif)}
+.map{border:0;width:100%;min-height:320px;height:100%;filter:sepia(.25) saturate(.8)}
+
+.demo-bar{background:#0f0b0c;color:#bba98f;font-size:13px;text-align:center;padding:18px 20px 80px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr;border-top:1px solid var(--gold);background:var(--bg)}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:56px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.sticky a:first-child{background:var(--gold);color:var(--gold-ink)}
+
+.print-card{display:none}
+
+@media (min-width:860px){
+  .nav{display:flex}
+  .hero{padding:56px 0 70px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}
+  .hero-text{text-align:left}
+  .cta{justify-content:flex-start}
+  .facts{flex-direction:row;flex-wrap:wrap;gap:6px 0}
+  .facts>span{padding:0 14px;border-left:1px solid var(--line)}
+  .facts>span:first-child{padding-left:0;border-left:0}
+  .hero .orn{justify-content:flex-start}
+  .hero .orn::before{display:none}
+  .paper{padding:44px 54px 48px}
+  .tabs{flex-wrap:wrap;justify-content:center;overflow:visible}
+  .qr-box{grid-template-columns:auto 1fr;text-align:left;justify-items:start}
+  .gallery{columns:3}
+  .reviews{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .rev{padding:0 28px;border-left:1px solid var(--line)}
+  .rev:first-child{border-left:0;padding-left:0}
+  .rev:nth-child(4){border-left:0;padding-left:0}
+  .rev:nth-child(n+4){margin-top:34px}
+  .info{grid-template-columns:1fr 1.2fr}
+  .sticky{display:none}
+  .demo-bar{padding-bottom:18px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#000}
+  body>*:not(.print-card){display:none!important}
+  .print-card{display:grid!important;grid-template-columns:1fr 1fr;gap:10mm}
+  .pc{border:1px solid #b08d4f;padding:8mm;text-align:center;break-inside:avoid}
+  .pc .n{font:italic 600 30pt/1 "Cormorant Garamond",serif}
+  .pc .q{width:48mm;height:48mm;margin:5mm auto}
+  .pc .q svg{width:100%;height:100%}
+  .pc .t{font:10pt/1.5 "Noto Sans Georgian","Noto Sans",sans-serif}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Ortachala</a>
+  <nav class="nav">
+    <a href="#menu" data-ka="მენიუ" data-ru="Меню">მენიუ</a>
+    <a href="#gallery" data-ka="ფოტოები" data-ru="Фото">ფოტოები</a>
+    <a href="#reviews" data-ka="შეფასებები" data-ru="Отзывы">შეფასებები</a>
+    <a href="#contacts" data-ka="კონტაქტი" data-ru="Контакты">კონტაქტი</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="ka" aria-pressed="true">KA</button><button type="button" data-l="ru" aria-pressed="false">RU</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <div class="sc"><span data-ka="რესტორანი" data-ru="Ресторан">რესტორანი</span> · <span data-ka="ქართული სამზარეულო" data-ru="Грузинская кухня">ქართული სამზარეულო</span> · <span data-ka="თბილისი" data-ru="Тбилиси">თბილისი</span></div>
+    <h1>Restaurant Ortachala</h1>
+    <div class="alt-name">რესტორანი ორთაჭალა</div>
+    <div class="orn">✦</div>
+    <div class="facts">
+      <span><span class="stars" aria-hidden="true">★</span> <b>4,6</b> · <span data-ka="2 658 შეფასება Google-ზე" data-ru="2 658 отзывов в Google">2 658 შეფასება Google-ზე</span></span>
+      <span class="open" id="open"><i></i><span id="open-t">10:00 — 00:00</span></span>
+      <span data-ka="30–90 ₾ ერთ ადამიანზე" data-ru="30–90 ₾ на человека">30–90 ₾ ერთ ადამიანზე</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="tel:+995555664400" data-ka="მაგიდის დაჯავშნა" data-ru="Забронировать столик">მაგიდის დაჯავშნა</a>
+      <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJz5ICT0UMREARehHw94z48vE" target="_blank" rel="noopener" data-ka="როგორ მოვიდეთ" data-ru="Как добраться">როგორ მოვიდეთ</a>
+    </div>
+  </div>
+  <div class="hero-pic"><img src="img/interior_01.jpg" alt="Restaurant Ortachala — interior" fetchpriority="high"></div>
+</div></section>
+
+<section id="menu" style="padding-top:30px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="მენიუ" data-ru="Меню">მენიუ</div><h2 data-ka="რას ვამზადებთ" data-ru="Что у нас готовят">რას ვამზადებთ</h2>
+  <div class="note" data-ka="დაწესებულების ონლაინ მენიუს მიხედვით, 2026 წლის დეკემბერი" data-ru="По онлайн-меню заведения, декабрь 2026">დაწესებულების ონლაინ მენიუს მიხედვით, 2026 წლის დეკემბერი</div></div>
+
+  <div class="popular">
+    <b data-ka="პოპულარული" data-ru="Популярное">პოპულარული</b>
+    <span data-ka="ხაჭაპური" data-ru="Хачапури">ხაჭაპური</span>
+    <span data-ka="ღორის მწვადი" data-ru="Шашлык из свинины">ღორის მწვადი</span>
+  </div>
+
+  <div class="paper">
+    <div class="tabs" role="tablist"><button type="button" role="tab" aria-controls="m0" aria-selected="true" data-ka="საფირმო კერძები" data-ru="Фирменные блюда">საფირმო კერძები</button><button type="button" role="tab" aria-controls="m1" aria-selected="false" data-ka="ცივი კერძები" data-ru="Холодные закуски">ცივი კერძები</button><button type="button" role="tab" aria-controls="m2" aria-selected="false" data-ka="სალათები" data-ru="Салаты">სალათები</button><button type="button" role="tab" aria-controls="m3" aria-selected="false" data-ka="თევზის კერძები" data-ru="Рыбные блюда">თევზის კერძები</button><button type="button" role="tab" aria-controls="m4" aria-selected="false" data-ka="ხორცეული" data-ru="Мясные блюда">ხორცეული</button><button type="button" role="tab" aria-controls="m5" aria-selected="false" data-ka="წვნიანი" data-ru="Супы">წვნიანი</button><button type="button" role="tab" aria-controls="m6" aria-selected="false" data-ka="ცხელი კერძები" data-ru="Горячие блюда">ცხელი კერძები</button><button type="button" role="tab" aria-controls="m7" aria-selected="false" data-ka="მწვადი" data-ru="Мцвади (шашлык)">მწვადი</button><button type="button" role="tab" aria-controls="m8" aria-selected="false" data-ka="ცომეული" data-ru="Мучное, хачапури">ცომეული</button><button type="button" role="tab" aria-controls="m9" aria-selected="false" data-ka="ხინკალი" data-ru="Хинкали">ხინკალი</button><button type="button" role="tab" aria-controls="m10" aria-selected="false" data-ka="კერძები შეფისგან" data-ru="Блюда от шефа">კერძები შეფისგან</button><button type="button" role="tab" aria-controls="m11" aria-selected="false" data-ka="სოუსები" data-ru="Соусы">სოუსები</button><button type="button" role="tab" aria-controls="m12" aria-selected="false" data-ka="დესერტი" data-ru="Десерты">დესერტი</button><button type="button" role="tab" aria-controls="m13" aria-selected="false" data-ka="გამაგრილებელი სასმელი" data-ru="Прохладительные напитки">გამაგრილებელი სასმელი</button><button type="button" role="tab" aria-controls="m14" aria-selected="false" data-ka="ცხელი სასმელები" data-ru="Горячие напитки">ცხელი სასმელები</button><button type="button" role="tab" aria-controls="m15" aria-selected="false" data-ka="ლუდი" data-ru="Пиво">ლუდი</button><button type="button" role="tab" aria-controls="m16" aria-selected="false" data-ka="არაყი" data-ru="Чача и водка">არაყი</button><button type="button" role="tab" aria-controls="m17" aria-selected="false" data-ka="ბრენდი" data-ru="Бренди, коньяк">ბრენდი</button><button type="button" role="tab" aria-controls="m18" aria-selected="false" data-ka="ვისკი" data-ru="Виски">ვისკი</button><button type="button" role="tab" aria-controls="m19" aria-selected="false" data-ka="ჩამოსასხმელი ღვინო" data-ru="Вино разливное">ჩამოსასხმელი ღვინო</button><button type="button" role="tab" aria-controls="m20" aria-selected="false" data-ka="თეთრი ღვინო" data-ru="Белое вино">თეთრი ღვინო</button><button type="button" role="tab" aria-controls="m21" aria-selected="false" data-ka="წითელი ღვინო" data-ru="Красное вино">წითელი ღვინო</button><button type="button" role="tab" aria-controls="m22" aria-selected="false" data-ka="ცქრიალა ღვინო" data-ru="Игристое вино">ცქრიალა ღვინო</button><button type="button" role="tab" aria-controls="m23" aria-selected="false" data-ka="სხვა ალკოჰოლური სასმელები" data-ru="Прочий алкоголь">სხვა ალკოჰოლური სასმელები</button><button type="button" role="tab" aria-controls="m24" aria-selected="false" data-ka="კოქტეილები" data-ru="Коктейли">კოქტეილები</button></div>
+    <div class="panel" id="m0" role="tabpanel"><div class="item"><b>«თავადური»</b><i></i><span class="price">115 ₾</span></div><div class="item"><b>«ორთაჭალა»</b><i></i><span class="price">75 ₾</span></div><div class="item"><b>ხბოს მწვადი «ჰუსარული»</b><i></i><span class="price">29,5 ₾</span></div></div>
+    <div class="panel" id="m1" role="tabpanel" hidden><div class="item"><b>ყველი «გუდა»</b><i></i><span class="price">27 ₾</span></div><div class="item"><b>ყველი სულგუნი</b><i></i><span class="price">15,5 ₾</span></div><div class="item"><b>ყველი იმერული</b><i></i><span class="price">12,5 ₾</span></div><div class="item"><b>ნადუღი სულგუნის ფირფიტებში</b><i></i><span class="price">11,5 ₾</span></div><div class="item"><b>ფხალის ასორტი</b><i></i><span class="price">24 ₾</span></div><div class="item"><b>ბადრიჯანი ნიგვზით</b><i></i><span class="price">13,5 ₾</span></div><div class="item"><b>ისპანახი ნიგვზით</b><i></i><span class="price">12,5 ₾</span></div><div class="item"><b>ჭარხლის ფოთოლი ნიგვზით</b><i></i><span class="price">12,5 ₾</span></div><div class="item"><b>მჟავის ასორტი</b><i></i><span class="price">15,5 ₾</span></div><div class="item"><b>მწვანილის ასორტი</b><i></i><span class="price">13,5 ₾</span></div></div>
+    <div class="panel" id="m2" role="tabpanel" hidden><div class="item"><b>კიტრი-პომიდორი მწვანილით</b><i></i><span class="price">19,5 ₾</span></div><div class="item"><b>კიტრი-პომიდორის სალათი</b><i></i><span class="price">15 ₾</span></div><div class="item"><b>კიტრი-პომიდვრის სალათი ნიგვზით</b><i></i><span class="price">17 ₾</span></div><div class="item"><b>მწვანე სალათი</b><i></i><span class="price">14,5 ₾</span></div><div class="item"><b>ბერძნული სალათი</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>სალათი «ცეზარი»</b><i></i><span class="price">24,5 ₾</span></div><div class="item"><b>ხბოს ხორცის სალათი</b><i></i><span class="price">21,5 ₾</span></div><div class="item"><b>ქათმის სალათი</b><i></i><span class="price">15,5 ₾</span></div></div>
+    <div class="panel" id="m3" role="tabpanel" hidden><div class="item"><b>ორაგულის ჩაშუშული</b><i></i><span class="price">42 ₾</span></div><div class="item"><b>კალმახი ლავაშით</b><i></i><span class="price">19,8 ₾</span></div><div class="item"><b>კალმახი შემწვარი</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>ალაზნის ლოქო ქინძმარში</b><i></i><span class="price">29,5 ₾</span></div></div>
+    <div class="panel" id="m4" role="tabpanel" hidden><div class="item"><b>გოჭი შემწვარი</b><i></i><span class="price">57 ₾</span></div><div class="item"><b>სოფლის წიწილა შემწვარი</b><i></i><span class="price">33 ₾</span></div><div class="item"><b>წიწილა შემწვარი</b><i></i><span class="price">33 ₾</span></div><div class="item"><b>ხბოს კანჭი მოხარშული</b><i></i><span class="price">28,5 ₾</span></div><div class="item"><b>ბურვაკი მოხარშული</b><i></i><span class="price">24,5 ₾</span></div></div>
+    <div class="panel" id="m5" role="tabpanel" hidden><div class="item"><b>ჩიხირთმა სოფლის დედლით</b><i></i><span class="price">17,5 ₾</span></div><div class="item"><b>სუპ-ხარჩო</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>თათარიახლი</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>სოკოს კრემსუპი</b><i></i><span class="price">15,5 ₾</span></div></div>
+    <div class="panel" id="m6" role="tabpanel" hidden><div class="item"><b>ხბოს ნეკნი აჯიკით კეცზე</b><i></i><span class="price">47,5 ₾</span></div><div class="item"><b>ცხვრის ნეკნები აჯიკით კეცზე</b><i></i><span class="price">51 ₾</span></div><div class="item"><b>ტაბაკა შქმერულად</b><i></i><span class="price">36,5 ₾</span></div><div class="item"><b>ბატკნის ჩაქაფული</b><i></i><span class="price">42 ₾</span></div><div class="item"><b>ხბოს ჩაქაფული</b><i></i><span class="price">39,5 ₾</span></div><div class="item"><b>ხბოს ჩაშუშული</b><i></i><span class="price">32,5 ₾</span></div><div class="item"><b>ხაშლამა</b><i></i><span class="price">37,5 ₾</span></div><div class="item"><b>ოჯახური ხბოს ხორცით</b><i></i><span class="price">27,5 ₾</span></div><div class="item"><b>ოჯახური ღორის ხორცით</b><i></i><span class="price">23,5 ₾</span></div><div class="item"><b>ხბოს ჯიგარი შემწვარი კეცზე</b><i></i><span class="price">17,5 ₾</span></div><div class="item"><b>მეგრული კუპატი</b><i></i><span class="price">21 ₾</span></div><div class="item"><b>იმერული კუპატი</b><i></i><span class="price">17 ₾</span></div><div class="item"><b>აფხაზურა</b><i></i><span class="price">17 ₾</span></div><div class="item"><b>სოკო კეცზე სულგუნით</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>სოკო კეცზე</b><i></i><span class="price">15,5 ₾</span></div><div class="item"><b>ხბოს ხორცი ბოსტნეულით კეცზე</b><i></i><span class="price">27,5 ₾</span></div><div class="item"><b>ხის სოკოს ჩაშუშული პომიდვრით</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>ხის სოკოს ჩაშუშული ტარხუნით</b><i></i><span class="price">28,5 ₾</span></div><div class="item"><b>ლობიო ქოთანში</b><i></i><span class="price">13,5 ₾</span></div><div class="item"><b>კარტოფილი მექსიკურად</b><i></i><span class="price">12,5 ₾</span></div><div class="item"><b>კარტოფილი ფრი</b><i></i><span class="price">10,5 ₾</span></div><div class="item"><b>ღომი ყველით</b><i></i><span class="price">9 ₾</span></div><div class="item"><b>ელარჯი</b><i></i><span class="price">9 ₾</span></div></div>
+    <div class="panel" id="m7" role="tabpanel" hidden><div class="item"><b>ზუთხის მწვადი</b><i></i><span class="price">50,6 ₾</span></div><div class="item"><b>ორაგულის მწვადი</b><i></i><span class="price">42 ₾</span></div><div class="item"><b>ბატკნის მწვადი</b><i></i><span class="price">36,5 ₾</span></div><div class="item"><b>ღორის ნეკნის მწვადი</b><i></i><span class="price">26,5 ₾</span></div><div class="item"><b>ღორის ჩალაღაჯი</b><i></i><span class="price">25 ₾</span></div><div class="item"><b>ღორის სუკი</b><i></i><span class="price">27 ₾</span></div><div class="item"><b>ღორის მწვადი</b><i></i><span class="price">20,5 ₾</span></div><div class="item"><b>ხბოს მწვადი</b><i></i><span class="price">28,5 ₾</span></div><div class="item"><b>ქათმის მწვადი</b><i></i><span class="price">16,5 ₾</span></div><div class="item"><b>ქაბაბი</b><i></i><span class="price">17,9 ₾</span></div><div class="item"><b>ბოსტნეულის მწვადი მაყალზე</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>მწვადის ასორტი</b><i></i><span class="price">110 ₾</span></div><div class="item"><b>ხბოს მწვადი კეცზე</b><i></i><span class="price">27,5 ₾</span></div></div>
+    <div class="panel" id="m8" role="tabpanel" hidden><div class="item"><b>შოთის პური</b><i></i><span class="price">3,5 ₾</span></div><div class="item"><b>მჭადი</b><i></i><span class="price">2,5 ₾</span></div><div class="item"><b>ჭვიშტარი</b><i></i><span class="price">8 ₾</span></div><div class="item"><b>ხაჭაპური სამეფო</b><i></i><span class="price">26 ₾</span></div><div class="item"><b>ხაჭაპური შამფურზე</b><i></i><span class="price">16,9 ₾</span></div><div class="item"><b>ხაჭაპური მეგრული</b><i></i><span class="price">24 ₾</span></div><div class="item"><b>ხაჭაპური იმერული</b><i></i><span class="price">19,5 ₾</span></div><div class="item"><b>ხაჭაპური აჭარული</b><i></i><span class="price">19,9 ₾</span></div><div class="item"><b>ლობიანი</b><i></i><span class="price">14,5 ₾</span></div><div class="item"><b>ლობიანი ლორით</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>ფხლოვანა</b><i></i><span class="price">16,5 ₾</span></div><div class="item"><b>კუბდარი</b><i></i><span class="price">25 ₾</span></div></div>
+    <div class="panel" id="m9" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="ფასი ონლაინ მენიუს მიხედვით; რაოდენობა მენიუში დაზუსტებული არ არის" data-ru="Цена по онлайн-меню; за какое количество — в меню не уточнено">ფასი ონლაინ მენიუს მიხედვით; რაოდენობა მენიუში დაზუსტებული არ არის</span></div><div class="item"><b>ხინკალი საქონლის</b><i></i><span class="price">2,7 ₾</span></div><div class="item"><b>ხინკალი ქალაქური</b><i></i><span class="price">2,4 ₾</span></div><div class="item"><b>ხინკალი მთიულური</b><i></i><span class="price">2,4 ₾</span></div><div class="item"><b>ხინკალი ყველით</b><i></i><span class="price">2,2 ₾</span></div><div class="item"><b>ხინკალი სოკოთი</b><i></i><span class="price">2 ₾</span></div><div class="item"><b>ხინკალი კარტოფილით</b><i></i><span class="price">1,7 ₾</span></div></div>
+    <div class="panel" id="m10" role="tabpanel" hidden><div class="item"><b>ახლად ამოყვანილი სულგუნი</b><i></i><span class="price">18,9 ₾</span></div><div class="item"><b>თაშმიჯაბი საქონლის ხორცით</b><i></i><span class="price">41 ₾</span></div><div class="item"><b>ძვალგამოცლილი ტაბაკა არაჟნის სოუსით</b><i></i><span class="price">41 ₾</span></div><div class="item"><b>ღორის ხორცის ბარბექიუ, გამომცხვარი კარტოფილით და ნივრიანი სოუსით</b><i></i><span class="price">55 ₾</span></div><div class="item"><b>ლობიოს დაფა რაჭული ლორით</b><i></i><span class="price">25,5 ₾</span></div><div class="item"><b>ხბოს კარეიკა მოთუშული ბოსტნეულით და ღვინის სოუსით</b><i></i><span class="price">33 ₾</span></div><div class="item"><b>ცხვრის კარეიკა თეთრი პიტნის სოუსით, ღომის-ღომის ელარჯთან</b><i></i><span class="price">33 ₾</span></div><div class="item"><b>მეგრული ხარჩო</b><i></i><span class="price">30 ₾</span></div><div class="item"><b>ნორვეგიული ორაგულის სტეიკი</b><i></i><span class="price">44 ₾</span></div><div class="item"><b>პომიდვრის კრემსუპი</b><i></i><span class="price">14 ₾</span></div><div class="item"><b>ხინკილები სოკოს სოუსში</b><i></i><span class="price">18,15 ₾</span></div></div>
+    <div class="panel" id="m11" role="tabpanel" hidden><div class="item"><b>ბაჟე</b><i></i><span class="price">10 ₾</span></div><div class="item"><b>ტყემალი</b><i></i><span class="price">4,5 ₾</span></div><div class="item"><b>საწებელი</b><i></i><span class="price">3,5 ₾</span></div></div>
+    <div class="panel" id="m12" role="tabpanel" hidden><div class="item"><b>ხილის ასორტი</b><i></i><span class="price">32 ₾</span></div><div class="item"><b>ქართული ნუგბარი</b><i></i><span class="price">25 ₾</span></div><div class="item"><b>კრემბრულე</b><i></i><span class="price">13,5 ₾</span></div><div class="item"><b>ვაშლის ტარტი</b><i></i><span class="price">13,5 ₾</span></div><div class="item"><b>ნაყინი</b><i></i><span class="price">8,5 ₾</span></div><div class="item"><b>ფახლავა «ორთაჭალა»</b><i></i><span class="price">17,5 ₾</span></div><div class="item"><b>ჩისქეიქი</b><i></i><span class="price">15 ₾</span></div></div>
+    <div class="panel" id="m13" role="tabpanel" hidden><div class="item"><b>წყალი «ბაკურიანი» 0.5მლ</b><i></i><span class="price">3 ₾</span></div><div class="item"><b>მინერალური წყალი «ბორჯომი» 0.5</b><i></i><span class="price">4 ₾</span></div><div class="item"><b>ლიმონათი</b><i></i><span class="price">4 ₾</span></div><div class="item"><b>კოკა-კოლა, ფანტა, სპრაიტი 0.5</b><i></i><span class="price">4 ₾</span></div><div class="item"><b>ნატურალური წვენი</b><i></i><span class="price">6,5 ₾</span></div><div class="item"><b>ფორთოხალი ფრეში</b><i></i><span class="price">14 ₾</span></div><div class="item"><b>რედ ბული</b><i></i><span class="price">11 ₾</span></div><div class="item"><b>ტონიკი</b><i></i><span class="price">6,6 ₾</span></div><div class="item"><b>ცივი ყავა</b><i></i><span class="price">9,5 ₾</span></div><div class="item"><b>ცივი ყავა ნაყინით</b><i></i><span class="price">12,5 ₾</span></div><div class="item"><b>სახლის ლიმონათი 1.00 (მარაკუია/კენკრა)</b><i></i><span class="price">16 ₾</span></div><div class="item"><b>სახლის ლიმონათი (მარაკუია/კენკრა)</b><i></i><span class="price">7,5 ₾</span></div></div>
+    <div class="panel" id="m14" role="tabpanel" hidden><div class="item"><b>ესპრესო</b><i></i><span class="price">6,5 ₾</span></div><div class="item"><b>ამერიკანო</b><i></i><span class="price">7 ₾</span></div><div class="item"><b>კაპუჩინო</b><i></i><span class="price">8,5 ₾</span></div><div class="item"><b>ლატე</b><i></i><span class="price">10 ₾</span></div><div class="item"><b>თურქული ყავა</b><i></i><span class="price">4 ₾</span></div><div class="item"><b>ერთჯერადი ჩაი</b><i></i><span class="price">4 ₾</span></div><div class="item"><b>ჩაი</b><i></i><span class="price">8,5 ₾</span></div></div>
+    <div class="panel" id="m15" role="tabpanel" hidden><div class="item"><b>ჰეინეკენი 0.33 - ბოთლის ლუდი</b><i></i><span class="price">10,9 ₾</span></div><div class="item"><b>კორონა 0.33 - ბოთლის ლუდი</b><i></i><span class="price">10,9 ₾</span></div><div class="item"><b>ნატახტარი 0.4 - ჩამოსასხმელი ლუდი</b><i></i><span class="price">7,5 ₾</span></div><div class="item"><b>ტაატი 0.5 - ჩამოსასხმელი ლუდი</b><i></i><span class="price">9,5 ₾</span></div><div class="item"><b>სტელა არტუა 0.50 - ჩამოსასხმელი ლუდი</b><i></i><span class="price">12,5 ₾</span></div></div>
+    <div class="panel" id="m16" role="tabpanel" hidden><div class="item"><b>ჭაჭა მუხის თელავის მარანი</b><i></i><span class="price">7,7 ₾</span></div><div class="item"><b>ჭაჭა მარანი ეკვატორ</b><i></i><span class="price">16 ₾</span></div><div class="item"><b>ჭაჭა შატო მუხრანი</b><i></i><span class="price">14,3 ₾</span></div><div class="item"><b>ჭაჭა საფერავის</b><i></i><span class="price">6,5 ₾</span></div><div class="item"><b>გრეი გუსი</b><i></i><span class="price">17 ₾</span></div><div class="item"><b>ბელუგა</b><i></i><span class="price">17 ₾</span></div><div class="item"><b>აბსოლუტი</b><i></i><span class="price">7 ₾</span></div><div class="item"><b>ფინლანდია</b><i></i><span class="price">6,8 ₾</span></div><div class="item"><b>ნემიროვი დელუქსი</b><i></i><span class="price">5,8 ₾</span></div><div class="item"><b>ნემიროვი</b><i></i><span class="price">5,6 ₾</span></div><div class="item"><b>დანსკა</b><i></i><span class="price">6,6 ₾</span></div><div class="item"><b>კირკე - ღვინის არაყი</b><i></i><span class="price">7,7 ₾</span></div><div class="item"><b>ონეგინ</b><i></i><span class="price">13 ₾</span></div><div class="item"><b>ჭაჭის ასორტი</b><i></i><span class="price">48 ₾</span></div></div>
+    <div class="panel" id="m17" role="tabpanel" hidden><div class="item"><b>ჰენესი v.s.o.p.</b><i></i><span class="price">27,5 ₾</span></div><div class="item"><b>რემი მარტინი v.s.o.p.</b><i></i><span class="price">20,9 ₾</span></div><div class="item"><b>სარაჯიშვილი xo</b><i></i><span class="price">25 ₾</span></div><div class="item"><b>სარაჯიშვილი v.s.o.p.</b><i></i><span class="price">16,5 ₾</span></div><div class="item"><b>სარაჯიშვილი v.s.</b><i></i><span class="price">11 ₾</span></div></div>
+    <div class="panel" id="m18" role="tabpanel" hidden><div class="item"><b>მაკალანი 0.05</b><i></i><span class="price">44 ₾</span></div><div class="item"><b>ჩივას რიგალ 0.05</b><i></i><span class="price">19,8 ₾</span></div><div class="item"><b>ჯეკ დენიელსი 0.05</b><i></i><span class="price">11 ₾</span></div><div class="item"><b>ჯონი ვოლქერი წითელი 0.05</b><i></i><span class="price">11 ₾</span></div><div class="item"><b>ჯონი ვოლქერი შავი 0.05</b><i></i><span class="price">16,5 ₾</span></div><div class="item"><b>ჯეიმსონი 0.05</b><i></i><span class="price">11 ₾</span></div><div class="item"><b>გრანტსი 0.05</b><i></i><span class="price">8,8 ₾</span></div></div>
+    <div class="panel" id="m19" role="tabpanel" hidden><div class="panel-head"><span class="note">თელავის მარანი</span></div><div class="item"><b>კახური (თეთრი მშრალი) 1ლ.</b><i></i><span class="price">12 ₾</span></div><div class="item"><b>ევროპული (თეთრი მშრალი) 1ლ.</b><i></i><span class="price">12 ₾</span></div><div class="item"><b>საფერავი (წითელი მშრალი) 1ლ.</b><i></i><span class="price">17,6 ₾</span></div><div class="item"><b>პინო (წითელი ტკბილი) 1ლ.</b><i></i><span class="price">19,8 ₾</span></div></div>
+    <div class="panel" id="m20" role="tabpanel" hidden><div class="item"><b>კონდოლი მწვანე ქისი</b><i></i><span class="price">40 ₾</span></div><div class="item"><b>კონდოლი რქაწითელი</b><i></i><span class="price">40 ₾</span></div><div class="item"><b>წინანდალი</b><i></i><span class="price">35 ₾</span></div><div class="item"><b>ცოლიკაური</b><i></i><span class="price">39 ₾</span></div><div class="item"><b>ტვიში (ნახევრადტკბილი)</b><i></i><span class="price">74,8 ₾</span></div><div class="item"><b>10 ქვევრი სატრაპეზო (თეთრი მშრალი ქვევრის ღვინო)</b><i></i><span class="price">82,5 ₾</span></div><div class="item"><b>გორული მწვანე 0.75</b><i></i><span class="price">62 ₾</span></div><div class="item"><b>ქვევრის ჩამოსასხმელი ღვინო რქაწითელი «ანაპეა»</b><i></i><span class="price">22 ₾</span></div><div class="item"><b>ქვევრის ჩამოსასხმელი ღვინო მწვანე «ანაპეა»</b><i></i><span class="price">22 ₾</span></div><div class="item"><b>ჩინებული ბიო 0.75</b><i></i><span class="price">62 ₾</span></div><div class="item"><b>შარდონე 0.75</b><i></i><span class="price">38 ₾</span></div></div>
+    <div class="panel" id="m21" role="tabpanel" hidden><div class="item"><b>საფერავი</b><i></i><span class="price">40 ₾</span></div><div class="item"><b>კონდოლი საფერავი</b><i></i><span class="price">63,8 ₾</span></div><div class="item"><b>მუკუზანი</b><i></i><span class="price">41,8 ₾</span></div><div class="item"><b>ხვანჭკარა (ნახევრადტკბილი)</b><i></i><span class="price">77 ₾</span></div><div class="item"><b>ქინძმარაული (ნახევრადტკბილი)</b><i></i><span class="price">42,9 ₾</span></div><div class="item"><b>სატრაპეზო საფერავი (წითელი მშრალი ქვევრის ღვინო)</b><i></i><span class="price">98 ₾</span></div><div class="item"><b>უსახელაური (წითელი ნახევრად ტკბილი ქვევრის ღვინო)</b><i></i><span class="price">275 ₾</span></div><div class="item"><b>ოჯალეში 0.75</b><i></i><span class="price">52 ₾</span></div></div>
+    <div class="panel" id="m22" role="tabpanel" hidden><div class="item"><b>ცქრიალა ღვინო თეთრი 0.75</b><i></i><span class="price">38 ₾</span></div><div class="item"><b>ცქრიალა ღვინო როზე 0.75</b><i></i><span class="price">38 ₾</span></div><div class="item"><b>ასტი მარტინი 0.75</b><i></i><span class="price">82,5 ₾</span></div></div>
+    <div class="panel" id="m23" role="tabpanel" hidden><div class="item"><b>ტეკილა ოლმეკა 0.05</b><i></i><span class="price">9 ₾</span></div><div class="item"><b>ტეკილა ოლმეკა გოლდი</b><i></i><span class="price">9,5 ₾</span></div><div class="item"><b>მარტინი ბიანკო 0.100</b><i></i><span class="price">9 ₾</span></div><div class="item"><b>ვალჰალა 0.05</b><i></i><span class="price">9 ₾</span></div><div class="item"><b>ბეილისი 0.05</b><i></i><span class="price">8 ₾</span></div></div>
+    <div class="panel" id="m24" role="tabpanel" hidden><div class="item"><b>ჯინ-ტონიკი</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>ესპრესო მარტინი</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>მოხიტო</b><i></i><span class="price">19,8 ₾</span></div><div class="item"><b>მარგარიტა</b><i></i><span class="price">17,6 ₾</span></div><div class="item"><b>პინა კოლადა</b><i></i><span class="price">18,5 ₾</span></div><div class="item"><b>კუბა ლიბრე</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>ლონგ აილენდი</b><i></i><span class="price">27,5 ₾</span></div><div class="item"><b>ნეგრონი</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>აპეროლი</b><i></i><span class="price">27,5 ₾</span></div><div class="item"><b>ტეკილა სანრაისი</b><i></i><span class="price">18 ₾</span></div><div class="item"><b>ბლუ ჰავაი</b><i></i><span class="price">18 ₾</span></div></div>
+  </div>
+
+  <div class="qr-box">
+    <div class="qr" id="qr" aria-label="QR"><span data-ka="QR იტვირთება…" data-ru="QR загружается…">QR იტვირთება…</span></div>
+    <div>
+      <h3 data-ka="QR-მენიუ მაგიდებისთვის" data-ru="QR-меню для столов">QR-მენიუ მაგიდებისთვის</h3>
+      <p data-ka="სტუმარი ასკანერებს QR-ს და ხედავს ამ მენიუს ქართულად ან რუსულად." data-ru="Гость сканирует QR и видит это меню на грузинском или русском.">სტუმარი ასკანერებს QR-ს და ხედავს ამ მენიუს ქართულად ან რუსულად.</p>
+      <button class="btn" type="button" id="print" data-ka="QR-ის დაბეჭდვა მაგიდებისთვის" data-ru="Распечатать QR для столов">QR-ის დაბეჭდვა მაგიდებისთვის</button>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="მომსახურება" data-ru="Удобства">მომსახურება</div><h2 data-ka="რა გელით" data-ru="Что вас ждёт">რა გელით</h2>
+  <div class="note" data-ka="Google-ის ბარათის მიხედვით" data-ru="По карточке Google">Google-ის ბარათის მიხედვით</div></div>
+  <div class="attrs"><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 10l8-7 8 7"/></svg><span data-ka="ტერასა" data-ru="Терраса">ტერასა</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v7a2 2 0 0 0 2 2v8M8 4v9M6 4v9M16 21V4c-2 2-3 5-3 8h3"/></svg><span data-ka="კერძები დარბაზში, მომსახურება ოფიციანტებით" data-ru="Еда в заведении, обслуживание официантами">კერძები დარბაზში, მომსახურება ოფიციანტებით</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 14H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg><span data-ka="წასაღები" data-ru="Еда навынос">წასაღები</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/></svg><span data-ka="მიტანა" data-ru="Доставка">მიტანა</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM21 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/></svg><span data-ka="ცოცხალი მუსიკა" data-ru="Живая музыка">ცოცხალი მუსიკა</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"/></svg><span data-ka="მაგიდის დაჯავშნა" data-ru="Бронирование столиков">მაგიდის დაჯავშნა</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20v12H2zM2 10h20"/></svg><span data-ka="ბარათით და NFC-ით გადახდა" data-ru="Оплата картой и NFC">ბარათით და NFC-ით გადახდა</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3zM12 13v8M8 21h8"/></svg><span data-ka="ღვინის და ლუდის ბარათი, კოქტეილები" data-ru="Винная и пивная карты, коктейли">ღვინის და ლუდის ბარათი, კოქტეილები</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 12h2a2 2 0 0 1 0 4h-2M8 3v4M12 3v4"/></svg><span data-ka="ყავა, ჩაი და დესერტები" data-ru="Кофе, чай и десерты">ყავა, ჩაი და დესერტები</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span data-ka="უფასო პარკინგი" data-ru="Бесплатная парковка">უფასო პარკინგი</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2 2 0 1 0 0-.1M8 21v-7l-2-4h12l-2 4v7"/></svg><span data-ka="ბავშვებისთვის და ბავშვის დაბადების დღისთვის" data-ru="Подходит для детей и детского дня рождения">ბავშვებისთვის და ბავშვის დაბადების დღისთვის</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 1 0 0-.1M19 11a2 2 0 1 0 0-.1M9 6a2 2 0 1 0 0-.1M15 6a2 2 0 1 0 0-.1M8 18c0-3 2-5 4-5s4 2 4 5c0 2-8 2-8 0z"/></svg><span data-ka="დიდი კომპანიებისთვის" data-ru="Для больших компаний">დიდი კომპანიებისთვის</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3zM7 11h10M7 14h6"/></svg><span data-ka="კეიტერინგი" data-ru="Кейтеринг">კეიტერინგი</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-7h6v7"/></svg><span data-ka="დახურული სასადილო დარბაზი" data-ru="Закрытый обеденный зал">დახურული სასადილო დარბაზი</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a1.5 1.5 0 1 0 0-.1M12 8v6h5l2 6M12 11H8M10 18a4 4 0 1 1-4-5"/></svg><span data-ka="ინვალიდის ეტლით შესვლა" data-ru="Доступно для инвалидных колясок">ინვალიდის ეტლით შესვლა</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-ka="საუზმე, სადილი, ვახშამი" data-ru="Завтрак, обед, ужин">საუზმე, სადილი, ვახშამი</span></div><div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/></svg><span data-ka="მყუდრო, მშვიდი გარემო" data-ru="Уютное, спокойное место">მყუდრო, მშვიდი გარემო</span></div></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="ფოტოები" data-ru="Фото">ფოტოები</div><h2 data-ka="კერძები და ინტერიერი" data-ru="Блюда и интерьер">კერძები და ინტერიერი</h2>
+  <div class="note" data-ka="ფოტოები Google Maps-იდან" data-ru="Фото из карточки Google Maps">ფოტოები Google Maps-იდან</div></div>
+  <div class="gallery"><img src="img/dish_01.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/interior_02.jpg" alt="Restaurant Ortachala — interior" loading="lazy"><img src="img/dish_02.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/facade_01.jpg" alt="Restaurant Ortachala — terrace" loading="lazy"><img src="img/dish_03.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/drink_01.jpg" alt="Restaurant Ortachala — drink" loading="lazy"><img src="img/dish_04.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/interior_03.jpg" alt="Restaurant Ortachala — interior" loading="lazy"><img src="img/dish_05.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/facade_02.jpg" alt="Restaurant Ortachala — outdoor area" loading="lazy"><img src="img/dish_06.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/dish_07.jpg" alt="Restaurant Ortachala — dish" loading="lazy"><img src="img/dish_08.jpg" alt="Restaurant Ortachala — dish" loading="lazy"></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="შეფასებები" data-ru="Отзывы">შეფასებები</div><h2 data-ka="რას ამბობენ სტუმრები" data-ru="Что говорят гости">რას ამბობენ სტუმრები</h2>
+  <a class="note" href="https://www.google.com/maps/place/?q=place_id:ChIJz5ICT0UMREARehHw94z48vE" target="_blank" rel="noopener" data-ka="ყველა შეფასება Google Maps-ზე →" data-ru="Все отзывы в Google Maps →">ყველა შეფასება Google Maps-ზე →</a></div>
+  <div class="reviews"><article class="rev"><p>A perfect final evening in Tbilisi! On a chilly night with no reservation, the team at Ortachala warmly welcomed us and managed to seat us right away in their cozy outdoor tent area. The atmosphere was intimate and inviting—a wonderful setting for our last dinner before flying home.
+The food was exceptional across the board. We enjoyed crispy fried trout, classic boat bread (Adjaruli Khachapuri), Ojakhuri, and traditional sausage (Kupati), chakapuli, and badrijani nigvzit. Paired with traditional Georgian wine, every dish hit the mark. Exceptional hospitality and dynamic local flavors—a truly memorable send-off!</p><button class="more" type="button"></button><footer><span>Phen D.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">EN</span></footer></article><article class="rev"><p>Wow !!! The food is amazing, the staff are lovely and the wine so cheap but the best quality. We ate here everyday, the menu has all the Georgian classics plus so many tasty foods.</p><button class="more" type="button"></button><footer><span>Craigie</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">EN</span></footer></article><article class="rev"><p>Overall are very enjoyable restaurant. The prices weren't inflated as you might find in some of the tourist areas, but the food was hot and fresh - our favorite here was the stewed oyster mushrooms with tarragon.</p><button class="more" type="button"></button><footer><span>Simon P.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">EN</span></footer></article><article class="rev"><p>Нас обслуживал Зура. Нам очень все понравилось! Кухня восторг, вкусно нет слов, все чисто , есть летник и крытое помещение. Мало туристов, в основном местные. А это уже знак качества) приходите , не разочаруетесь ❤️</p><button class="more" type="button"></button><footer><span>Альмира С.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">RU</span></footer></article><article class="rev"><p>Очень вкусная еда, хинкали с говядиной просто 🔥🔥🔥.
+Заботливый персонал, Zura - вам отдельное спасибо!
+Отличное место, обязательно вернёмся. Ещё слишком много блюд, которые хочется попробовать)</p><button class="more" type="button"></button><footer><span>Kirill D.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">RU</span></footer></article><article class="rev"><p>Прекрасная грузинская кухня, огромные порции, супчик харчо можно вчетвером не осилить 🤣 все вкусно, как всегда вежливо,наша белорусская благодарность за  гостеприимство и радушие Зураму( если я правильно запомнила)</p><button class="more" type="button"></button><footer><span>Айсидора</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">RU</span></footer></article></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="example">
+    <h3 data-ka="სავარაუდო ჩამონათვალი, ზუსტდება" data-ru="Примерный перечень, уточняется">სავარაუდო ჩამონათვალი, ზუსტდება</h3>
+    <ul>
+      <li data-ka="ბანკეტები" data-ru="Банкеты">ბანკეტები</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="contacts" style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="კონტაქტი" data-ru="Контакты">კონტაქტი</div><h2 data-ka="გელოდებით" data-ru="Ждём в гости">გელოდებით</h2></div>
+  <div class="info">
+    <div class="card">
+      <div class="row"><span data-ka="სამუშაო საათები" data-ru="Часы работы">სამუშაო საათები</span><span data-ka="ყოველდღე 10:00 — 00:00" data-ru="Ежедневно 10:00 — 00:00">ყოველდღე 10:00 — 00:00</span></div>
+      <div class="row"><span data-ka="მისამართი" data-ru="Адрес">მისამართი</span><span>Tsolikauri Street 2a, Tbilisi</span></div>
+      <div class="row"><span data-ka="ტელეფონი" data-ru="Телефон">ტელეფონი</span><span><a href="tel:+995555664400">555 66 44 00</a></span></div>
+      <div class="cta">
+        <a class="btn btn-gold" href="tel:+995555664400" data-ka="დარეკვა" data-ru="Позвонить">დარეკვა</a>
+        <a class="btn" href="https://www.facebook.com/RestaurantOrtachala/" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJz5ICT0UMREARehHw94z48vE" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <iframe class="map" title="Restaurant Ortachala — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Restaurant+Ortachala,+Tsolikauri+Street+2a,+Tbilisi&amp;output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer class="demo-bar"><span data-ka="დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე." data-ru="Демо-концепт, подготовлен Codenger. Удалим по первой просьбе.">დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე.</span></footer>
+
+<div class="sticky">
+  <a href="tel:+995555664400" data-ka="დაჯავშნა" data-ru="Бронь">დაჯავშნა</a>
+</div>
+
+<div class="print-card" aria-hidden="true"><div class="pc"><div class="n">Ortachala</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div><div class="pc"><div class="n">Ortachala</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div><div class="pc"><div class="n">Ortachala</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div><div class="pc"><div class="n">Ortachala</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" defer></script>
+<script>
+(function(){
+  var OPEN={ka:["ღიაა {t}-მდე","დაკეტილია · გაიხსნება {t}-ზე"],ru:["Открыто до {t}","Закрыто · откроется в {t}"]};
+  var MORE={ka:["სრულად","აკეცვა"],ru:["Читать полностью","Свернуть"]};
+  var lang="ka";
+  function setLang(l){
+    lang=l;document.documentElement.lang=l;
+    try{localStorage.setItem("lang",l)}catch(e){}
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    document.querySelectorAll("[data-ka]").forEach(function(el){var v=el.getAttribute("data-"+l);if(v!==null)el.textContent=v});
+    document.querySelectorAll(".rev .more").forEach(function(b){b.textContent=MORE[l][b.closest(".rev").classList.contains("open")?1:0]});
+    openNow();
+  }
+  // Часы из карточки: ежедневно 10:00—00:00. Время Тбилиси UTC+4.
+  function openNow(){
+    var d=new Date(Date.now()+(new Date().getTimezoneOffset()+240)*60000);
+    var m=d.getHours()*60+d.getMinutes();var on=m>=600;
+    var el=document.getElementById("open");el.classList.toggle("closed",!on);
+    document.getElementById("open-t").textContent=OPEN[lang][on?0:1].replace("{t}",on?"00:00":"10:00");
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+    document.querySelectorAll(".panel").forEach(function(p){p.hidden=p.id!==b.getAttribute("aria-controls")});
+  }});
+  document.querySelectorAll(".rev").forEach(function(r){
+    var p=r.querySelector("p"),b=r.querySelector(".more");
+    if(p.scrollHeight<=p.clientHeight+2){b.remove();return}
+    b.onclick=function(){r.classList.toggle("open");b.textContent=MORE[lang][r.classList.contains("open")?1:0]};
+  });
+  var saved;try{saved=localStorage.getItem("lang")}catch(e){}
+  setLang(saved&&OPEN[saved]?saved:"ka");
+  setInterval(openNow,60000);
+  // QR на меню этой страницы (генерация в браузере, без внешних сервисов)
+  window.addEventListener("load",function(){
+    if(!window.qrcode){document.getElementById("qr").textContent="QR";return}
+    var qr=qrcode(0,"M");qr.addData(location.href.split("#")[0]+"#menu");qr.make();
+    var svg=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
+    document.getElementById("qr").innerHTML=svg;
+    document.querySelectorAll(".pc .q").forEach(function(q){q.innerHTML=svg});
+  });
+  document.getElementById("print").onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>

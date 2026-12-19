@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="resto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NamiVels · ნამი ველს · ქართული რესტორანი, თბილისი</title>
+<meta name="description" content="NamiVels — ნამი ველს, ქართული რესტორანი თბილისში. მენიუ, ფოტოები, შეფასებები, მაგიდის დაჯავშნა.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Georgian:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Стиль «меню ресторана» (не как у автосервисов): арочное фото, засечные заголовки по центру, меню на бумажной карте с точками до цены, отзывы-цитаты, прямоугольные кнопки.
+   data-theme="resto" — ресторан (тёмный с золотом), data-theme="cafe" — кафе/кофейня/пекарня (сливочный, бордовый, горчичный). */
+:root{--max:1140px;--serif:"Cormorant Garamond","Noto Serif Georgian",Georgia,serif;--sans:"Noto Sans Georgian","Noto Sans",system-ui,sans-serif}
+[data-theme="resto"]{--bg:#1b1416;--bg2:#221a1c;--ink:#f2e8d8;--muted:#b9a993;--line:#3e3032;--gold:#c8a15a;--gold-ink:#1b1416;--paper:#f5eddd;--paper-ink:#2a1d18;--paper-muted:#7d6a5b;--paper-line:#d9c7a7;--wine:#7a2533}
+[data-theme="cafe"]{--bg:#f7f0e3;--bg2:#f1e6d2;--ink:#2b1a17;--muted:#7a625a;--line:#e1cfb3;--gold:#b8862b;--gold-ink:#fff;--paper:#fffdf8;--paper-ink:#2b1a17;--paper-muted:#7a625a;--paper-line:#e8d8bd;--wine:#7b1e2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.sc{font:600 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:12px;margin:16px auto}
+.orn::before,.orn::after{content:"";height:1px;width:56px;background:currentColor;opacity:.6}
+.note{color:var(--muted);font-size:13px}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font:italic 600 28px/1 var(--serif);color:var(--gold);text-decoration:none;flex:1}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--gold)}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px/1 var(--sans);letter-spacing:.1em;padding:8px 7px;cursor:pointer;border-bottom:1.5px solid transparent}
+.lang button[aria-pressed="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* первый экран: текст + арочное фото */
+.hero{padding:34px 0 46px}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.hero-text{text-align:center}
+.hero h1{font:italic 600 clamp(64px,16vw,124px)/.9 var(--serif);color:var(--ink);margin:10px 0 0}
+.alt-name{font:500 20px/1.4 "Noto Serif Georgian",serif;color:var(--muted);margin-top:4px}
+.facts{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 0;font-size:14px}
+.stars{color:var(--gold);letter-spacing:1px}
+.open{display:inline-flex;align-items:center;gap:7px}
+.open i{width:7px;height:7px;border-radius:50%;background:#6fcf8f}
+.open.closed i{background:#e0a050}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:2px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);cursor:pointer;background:none;color:var(--ink)}
+.btn:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
+.btn-gold:hover{background:color-mix(in srgb,var(--gold) 88%,#fff)}
+.hero-pic{position:relative;max-width:440px;width:86%;margin:0 auto}
+.hero-pic::before{content:"";position:absolute;inset:-12px -12px 12px 12px;border:1px solid var(--gold);border-radius:999px 999px 0 0;opacity:.7}
+.hero-pic img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:35% 50%;border-radius:999px 999px 0 0}
+
+section{padding:70px 0}
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(38px,6vw,56px);margin-top:8px}
+.head .note{margin-top:2px}
+
+/* меню: бумажная карта */
+.popular{text-align:center;font:italic 500 20px/1.6 var(--serif);color:var(--muted);max-width:760px;margin:0 auto 30px}
+.popular b{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;font-style:normal}
+.popular span:not(:last-child)::after{content:" · ";color:var(--gold)}
+.paper{background:var(--paper);color:var(--paper-ink);max-width:820px;margin:0 auto;padding:26px 20px 30px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.paper::before{content:"";position:absolute;inset:8px;border:1px solid var(--paper-line);pointer-events:none}
+.tabs{display:flex;gap:4px 18px;overflow-x:auto;justify-content:flex-start;padding:4px 6px 12px;margin-bottom:6px;border-bottom:1px solid var(--paper-line);scrollbar-width:none;position:relative}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:var(--paper-muted);font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--wine);border-bottom-color:var(--wine)}
+.panel{padding:6px 6px 0;position:relative}
+.panel[hidden]{display:none}
+.panel-head{text-align:center;padding:16px 0 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.panel-head .note{color:var(--paper-muted);font-style:italic}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.item b{font:600 21px/1.25 var(--serif)}
+.item i{flex:1;min-width:14px;border-bottom:1.5px dotted var(--paper-line);transform:translateY(-5px)}
+.price{font:700 20px/1 var(--serif);color:var(--wine);white-space:nowrap}
+.price sup{font:600 12px/1 var(--sans);color:var(--paper-muted);margin-left:2px}
+.ask{font-size:12px;color:var(--paper-muted);white-space:nowrap}
+.demo-tag{display:inline-block;font:600 11px/1.4 var(--sans);color:var(--paper-muted);border:1px dashed var(--paper-muted);padding:2px 8px}
+.svc{max-width:820px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:14px}
+.svc b{color:var(--ink);font-weight:600}
+.qr-box{display:grid;gap:18px;align-items:center;justify-items:center;text-align:center;max-width:820px;margin:28px auto 0;padding:24px;border:1px solid var(--line)}
+.qr-box h3{font-size:30px}
+.qr-box p{margin:8px 0 16px;color:var(--muted);max-width:460px}
+.qr{background:#fff;padding:10px;width:156px;height:156px;display:grid;place-items:center;color:#555;font-size:12px}
+.qr svg{width:100%;height:100%}
+
+/* удобства: список */
+.attrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:900px;margin:0 auto}
+.attr{display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.attr svg{flex:none;color:var(--gold)}
+@media(max-width:560px){.attrs{grid-template-columns:1fr}}
+
+/* галерея: колонки */
+#gallery{background:var(--bg2)}
+.gallery{columns:2;column-gap:10px}
+.gallery img{width:100%;height:auto;margin:0 0 10px;break-inside:avoid}
+
+/* отзывы-цитаты */
+.reviews{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.rev{flex:0 0 86%;scroll-snap-align:start;padding:6px 4px;display:flex;flex-direction:column}
+.rev::before{content:"\201C";font:600 70px/.7 var(--serif);color:var(--gold);height:34px}
+.rev p{margin:6px 0 12px;font:italic 500 19px/1.5 var(--serif);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.rev.open p{display:block}
+.rev .more{align-self:flex-start;background:none;border:0;color:var(--gold);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:0 0 12px;cursor:pointer}
+.rev footer{margin-top:auto;display:flex;gap:10px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rev footer .stars{letter-spacing:0;font-size:12px}
+.lang-pill{border:1px solid var(--line);padding:3px 6px;letter-spacing:.08em}
+
+.example{max-width:820px;margin:0 auto;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--muted)}
+.example h3{font-size:24px;color:var(--ink)}
+.example ul{list-style:none;margin:10px 0 0;padding:0}
+.example li{display:inline}
+.example li:not(:last-child)::after{content:" · "}
+
+/* контакты */
+.info{display:grid;gap:22px;align-items:stretch}
+.card{border:1px solid var(--line);padding:24px;text-align:center}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row span{display:block}
+.row span:first-child{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.row span:last-child{font:500 20px/1.35 var(--serif)}
+.map{border:0;width:100%;min-height:320px;height:100%;filter:sepia(.25) saturate(.8)}
+
+.demo-bar{background:#0f0b0c;color:#bba98f;font-size:13px;text-align:center;padding:18px 20px 80px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--gold);background:var(--bg)}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:56px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.sticky a:first-child{background:var(--gold);color:var(--gold-ink)}
+.sticky a:last-child{color:#4fd47f}
+
+.print-card{display:none}
+
+@media (min-width:860px){
+  .nav{display:flex}
+  .hero{padding:56px 0 70px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}
+  .hero-text{text-align:left}
+  .cta{justify-content:flex-start}
+  .facts{flex-direction:row;flex-wrap:wrap;gap:6px 0}
+  .facts>span{padding:0 14px;border-left:1px solid var(--line)}
+  .facts>span:first-child{padding-left:0;border-left:0}
+  .hero .orn{justify-content:flex-start}
+  .hero .orn::before{display:none}
+  .paper{padding:44px 54px 48px}
+  .tabs{flex-wrap:wrap;justify-content:center;overflow:visible}
+  .qr-box{grid-template-columns:auto 1fr;text-align:left;justify-items:start}
+  .gallery{columns:3}
+  .reviews{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .rev{padding:0 28px;border-left:1px solid var(--line)}
+  .rev:first-child{border-left:0;padding-left:0}
+  .rev:nth-child(4){border-left:0;padding-left:0}
+  .rev:nth-child(n+4){margin-top:34px}
+  .info{grid-template-columns:1fr 1.2fr}
+  .sticky{display:none}
+  .demo-bar{padding-bottom:18px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#000}
+  body>*:not(.print-card){display:none!important}
+  .print-card{display:grid!important;grid-template-columns:1fr 1fr;gap:10mm}
+  .pc{border:1px solid #b08d4f;padding:8mm;text-align:center;break-inside:avoid}
+  .pc .n{font:italic 600 30pt/1 "Cormorant Garamond",serif}
+  .pc .q{width:48mm;height:48mm;margin:5mm auto}
+  .pc .q svg{width:100%;height:100%}
+  .pc .t{font:10pt/1.5 "Noto Sans Georgian","Noto Sans",sans-serif}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">NamiVels</a>
+  <nav class="nav">
+    <a href="#menu" data-ka="მენიუ" data-ru="Меню">მენიუ</a>
+    <a href="#gallery" data-ka="ფოტოები" data-ru="Фото">ფოტოები</a>
+    <a href="#reviews" data-ka="შეფასებები" data-ru="Отзывы">შეფასებები</a>
+    <a href="#contacts" data-ka="კონტაქტი" data-ru="Контакты">კონტაქტი</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="ka" aria-pressed="true">KA</button><button type="button" data-l="ru" aria-pressed="false">RU</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <div class="sc"><span data-ka="ქართული რესტორანი" data-ru="Ресторан грузинской кухни">ქართული რესტორანი</span> · <span data-ka="თბილისი" data-ru="Тбилиси">თბილისი</span></div>
+    <h1>NamiVels</h1>
+    <div class="alt-name">ნამი ველს</div>
+    <div class="orn">✦</div>
+    <div class="facts">
+      <span><span class="stars" aria-hidden="true">★</span> <b>4,6</b> · <span data-ka="732 შეფასება Google-ზე" data-ru="732 отзыва в Google">732 შეფასება Google-ზე</span></span>
+      <span class="open" id="open"><i></i><span id="open-t">09:00 — 23:00</span></span>
+      <span data-ka="20–80 ₾ ერთ ადამიანზე" data-ru="20–80 ₾ на человека">20–80 ₾ ერთ ადამიანზე</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="tel:+995598022626" data-ka="მაგიდის დაჯავშნა" data-ru="Забронировать столик">მაგიდის დაჯავშნა</a>
+      <a class="btn wa" href="https://wa.me/995598022626" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJV9D3RL0NREARl1T2uWGpOn0" target="_blank" rel="noopener" data-ka="როგორ მოვიდეთ" data-ru="Как добраться">როგორ მოვიდეთ</a>
+    </div>
+  </div>
+  <div class="hero-pic"><img src="img/interior_01.jpg" alt="NamiVels — ინტერიერი / интерьер" fetchpriority="high"></div>
+</div></section>
+
+<section id="menu" style="padding-top:30px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="მენიუ" data-ru="Меню">მენიუ</div><h2 data-ka="რას ვამზადებთ" data-ru="Что у нас готовят">რას ვამზადებთ</h2>
+  <div class="note" data-ka="Google Maps-ის მენიუს მიხედვით; ზოგი ფასი — ოქტომბრის 2026 მენიუს ფოტოდან (მონიშნულია †)" data-ru="По меню в Google Maps; часть цен — с фото меню на октябрь 2026 (помечено †)">Google Maps-ის მენიუს მიხედვით; ზოგი ფასი — ოქტომბრის 2026 მენიუს ფოტოდან (მონიშნულია †)</div></div>
+
+  <div class="popular">
+    <b data-ka="პოპულარული" data-ru="Популярное">პოპულარული</b>
+    <span data-ka="ლობიო ქოთანში" data-ru="ლობიო ქოთანში (фасоль в горшочке)">ლობიო ქოთანში</span>
+    <span data-ka="მწვადის ასორტი" data-ru="მწვადის ასორტი (ассорти шашлыков)">მწვადის ასორტი</span>
+    <span data-ka="ფხალის ასორტი" data-ru="ფხალის ასორტი (ассорти пхали)">ფხალის ასორტი</span>
+    <span data-ka="ხაჭაპური" data-ru="ხაჭაპური (хачапури)">ხაჭაპური</span>
+  </div>
+
+  <div class="paper" id="paper"><div class="tabs" role="tablist" id="tabs"></div></div>
+
+  <p class="svc"><b data-ka="მომსახურების საფასური 10%" data-ru="Плата за обслуживание 10%">მომსახურების საფასური 10%</b> · <span data-ka="მენიუს მიხედვით, ოქტომბერი 2026" data-ru="по меню на октябрь 2026">მენიუს მიხედვით, ოქტომბერი 2026</span></p>
+
+  <div class="qr-box">
+    <div class="qr" id="qr" aria-label="QR"><span data-ka="QR იტვირთება…" data-ru="QR загружается…">QR იტვირთება…</span></div>
+    <div>
+      <h3 data-ka="QR-მენიუ მაგიდებისთვის" data-ru="QR-меню для столов">QR-მენიუ მაგიდებისთვის</h3>
+      <p data-ka="სტუმარი ასკანერებს QR-ს და ხედავს ამ მენიუს ქართულად ან რუსულად." data-ru="Гость сканирует QR и видит это меню на грузинском или русском.">სტუმარი ასკანერებს QR-ს და ხედავს ამ მენიუს ქართულად ან რუსულად.</p>
+      <button class="btn" type="button" id="print" data-ka="QR-ის დაბეჭდვა მაგიდებისთვის" data-ru="Распечатать QR для столов">QR-ის დაბეჭდვა მაგიდებისთვის</button>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="მომსახურება" data-ru="Удобства">მომსახურება</div><h2 data-ka="რა გელით" data-ru="Что вас ждёт">რა გელით</h2>
+  <div class="note" data-ka="Google-ის ბარათის მიხედვით" data-ru="По карточке Google">Google-ის ბარათის მიხედვით</div></div>
+  <div class="attrs">
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 10l8-7 8 7"/></svg><span data-ka="ტერასის მაგიდები სახურავზე" data-ru="Столики на крыше">ტერასის მაგიდები სახურავზე</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM21 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/></svg><span data-ka="ცოცხალი მუსიკა" data-ru="Живая музыка">ცოცხალი მუსიკა</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"/></svg><span data-ka="მაგიდის დაჯავშნა" data-ru="Бронирование столиков">მაგიდის დაჯავშნა</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 14H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg><span data-ka="წასაღები" data-ru="Еда навынос">წასაღები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/></svg><span data-ka="მიტანა" data-ru="Доставка">მიტანა</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3zM12 13v8M8 21h8"/></svg><span data-ka="ღვინო, ლუდი, კოქტეილები, ბარი" data-ru="Вино, пиво, коктейли, бар">ღვინო, ლუდი, კოქტეილები, ბარი</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg><span data-ka="ვეგეტარიანული და ვეგანური კერძები" data-ru="Вегетарианские и веганские блюда">ვეგეტარიანული და ვეგანური კერძები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2 2 0 1 0 0-.1M8 21v-7l-2-4h12l-2 4v7"/></svg><span data-ka="ბავშვებისთვის შესაფერისი, საბავშვო სკამები" data-ru="Подходит для детей, детские стульчики">ბავშვებისთვის შესაფერისი, საბავშვო სკამები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/></svg><span data-ka="უფასო Wi-Fi" data-ru="Бесплатный Wi-Fi">უფასო Wi-Fi</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span data-ka="პარკინგი" data-ru="Парковка">პარკინგი</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20v12H2zM2 10h20"/></svg><span data-ka="ბარათით და NFC-ით გადახდა" data-ru="Оплата картой и NFC">ბარათით და NFC-ით გადახდა</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2 2 0 1 0 0-.1M12 8v7M6 21l6-6 6 6M8 12h8"/></svg><span data-ka="შესასვლელი ინვალიდის ეტლით" data-ru="Вход для колясок">შესასვლელი ინვალიდის ეტლით</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 1 0 0-.1M19 11a2 2 0 1 0 0-.1M9 6a2 2 0 1 0 0-.1M15 6a2 2 0 1 0 0-.1M8 18c0-3 2-5 4-5s4 2 4 5c0 2-8 2-8 0z"/></svg><span data-ka="დიდი კომპანიები, ტურისტები" data-ru="Большие компании, туристы">დიდი კომპანიები, ტურისტები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg><span data-ka="ყავა, საუზმე, სადილი, ვახშამი, დესერტები" data-ru="Кофе, завтрак, обед, ужин, десерты">ყავა, საუზმე, სადილი, ვახშამი, დესერტები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 4 2 7 0 3-2 6-6 6z"/></svg><span data-ka="მყუდრო, მშვიდი გარემო" data-ru="Уютная, непринуждённая обстановка">მყუდრო, მშვიდი გარემო</span></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="ფოტოები" data-ru="Фото">ფოტოები</div><h2 data-ka="კერძები და ინტერიერი" data-ru="Блюда и интерьер">კერძები და ინტერიერი</h2>
+  <div class="note" data-ka="ფოტოები Google Maps-იდან" data-ru="Фото из карточки Google Maps">ფოტოები Google Maps-იდან</div></div>
+  <div class="gallery">
+    <img src="img/dish_01.jpg" alt="NamiVels — კერძი / блюдо" loading="lazy">
+    <img src="img/terrace_02.jpg" alt="NamiVels — ტერასა / терраса" loading="lazy">
+    <img src="img/dish_02.jpg" alt="NamiVels — კერძი / блюдо" loading="lazy">
+    <img src="img/dish_03.jpg" alt="NamiVels — კერძი / блюдо" loading="lazy">
+    <img src="img/interior_02.jpg" alt="NamiVels — ინტერიერი / интерьер" loading="lazy">
+    <img src="img/dish_04.jpg" alt="NamiVels — კერძი / блюдо" loading="lazy">
+    <img src="img/dish_07.jpg" alt="NamiVels — ხინკალი / хинкали" loading="lazy">
+    <img src="img/terrace_01.jpg" alt="NamiVels — ტერასა / терраса" loading="lazy">
+    <img src="img/dish_05.jpg" alt="NamiVels — კერძი / блюдо" loading="lazy">
+    <img src="img/dish_08.jpg" alt="NamiVels — ხინკალი / хинкали" loading="lazy">
+    <img src="img/interior_03.jpg" alt="NamiVels — ინტერიერი / интерьер" loading="lazy">
+    <img src="img/dish_06.jpg" alt="NamiVels — კერძი / блюдо" loading="lazy">
+    <img src="img/view_01.jpg" alt="NamiVels — ხედი ტერასიდან / вид с террасы" loading="lazy">  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="შეფასებები" data-ru="Отзывы">შეფასებები</div><h2 data-ka="რას ამბობენ სტუმრები" data-ru="Что говорят гости">რას ამბობენ სტუმრები</h2>
+  <a class="note" href="https://www.google.com/maps/place/?q=place_id:ChIJV9D3RL0NREARl1T2uWGpOn0" target="_blank" rel="noopener" data-ka="ყველა შეფასება Google Maps-ზე →" data-ru="Все отзывы в Google Maps →">ყველა შეფასება Google Maps-ზე →</a></div>
+  <div class="reviews">
+<article class="rev"><p>ЕСЛИ ВЫ ПРИЕХАЛИ В ГРУЗИЮ И НЕ ЗНАЕТЕ ГДЕ ВКУСНО ПОКУШАТЬ И ХОРОШО ПРОВЕСТИ ВРЕМЯ . ТО Я СОВЕТУЮ ВАМ ПРИЕХАТЬ В ЭТО ПРЕКРАСНОЕ ЗАВЕДЕНИЕ . ОБСЛУЖИВАНИЕ, ЕДА , Атмосфера это высшая похвала . Большое вам спасибо за теплый прием . Отдельно хочу отметить блюдо - пельмени в горшочке в сливочном соусе.  Это самые вкусные пельмени в моей жизни .</p><button class="more" type="button"></button><footer><span>Яна Л.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">RU</span></footer></article>
+<article class="rev"><p>Прекрасная грузинская кухня, душевное обслуживание, приятная атмосфера. Рекомендую.</p><button class="more" type="button"></button><footer><span>Наталья Б.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">RU</span></footer></article>
+<article class="rev"><p>Самая вкусная еда в Тбилиси. Рекомендуем рулетики из баклажанов и пхали. Очень дружелюбно и есть веранда</p><button class="more" type="button"></button><footer><span>Настя Т.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">RU</span></footer></article>
+<article class="rev"><p>Жареная форель и рагу из овощей были необыкновенно вкусные! Шашлык из курицы также великолепен,сочный и порции большие. Настроение создалось прекрасное! Спасибо!</p><button class="more" type="button"></button><footer><span>Natalia P.</span><span class="lang-pill">RU</span></footer></article>
+<article class="rev"><p>Great Hachapuri, the royal one is truly royal both in taste and in size.
+Be careful, one dish can easily fill 3 people.</p><button class="more" type="button"></button><footer><span>Иван К.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">EN</span></footer></article>
+<article class="rev"><p>Very affordable prices, huge portions, delicious meals and very cute, friendly staff. Highly recommended 💯💯💯</p><button class="more" type="button"></button><footer><span>Mari A.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">EN</span></footer></article>
+<article class="rev"><p>Επισκεφθηκαμε το μαγαζί ως πρώτη μας επιλογή στην τυφλιδα ! Τέλειο φαγητό , ωραία ατμόσφαιρα το χατσάουρι ήταν υπέροχη επιλογή . Ο σερβιτόρος Τζιόρτζιο καταπληκτικός και πολύ εξυπηρετικός</p><button class="more" type="button"></button><footer><span>Nikos G.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">EL</span></footer></article>
+<article class="rev"><p>სასიამოვნო გარემო, შესანიშნავი მომსახურეობა და კერძები.</p><button class="more" type="button"></button><footer><span>Lali K.</span><span class="stars" aria-label="5/5">★★★★★</span><span class="lang-pill">KA</span></footer></article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="example">
+    <h3 data-ka="სავარაუდო ჩამონათვალი, ზუსტდება" data-ru="Примерный перечень, уточняется">სავარაუდო ჩამონათვალი, ზუსტდება</h3>
+    <ul>
+      <li data-ka="ბანკეტები და დაბადების დღეები" data-ru="Банкеты и дни рождения">ბანკეტები და დაბადების დღეები</li>
+      <li data-ka="კეიტერინგი" data-ru="Кейтеринг">კეიტერინგი</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="contacts" style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="კონტაქტი" data-ru="Контакты">კონტაქტი</div><h2 data-ka="გელოდებით" data-ru="Ждём в гости">გელოდებით</h2></div>
+  <div class="info">
+    <div class="card">
+      <div class="row"><span data-ka="სამუშაო საათები" data-ru="Часы работы">სამუშაო საათები</span><span data-ka="ყოველდღე 09:00 — 23:00" data-ru="Ежедневно 09:00 — 23:00">ყოველდღე 09:00 — 23:00</span></div>
+      <div class="row"><span data-ka="მისამართი" data-ru="Адрес">მისამართი</span><span>რიყის პარკი, Europe Square, Wine Rise, 0144 მიმდებარედ</span></div>
+      <div class="row"><span data-ka="ტელეფონი" data-ru="Телефон">ტელეფონი</span><span><a href="tel:+995591038480">591 03 84 80</a> · <a href="tel:+995598022626">598 02 26 26</a></span></div>
+      <div class="cta">
+        <a class="btn btn-gold" href="tel:+995598022626" data-ka="დარეკვა" data-ru="Позвонить">დარეკვა</a>
+        <a class="btn wa" href="https://wa.me/995598022626" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.facebook.com/NamiVelsrestaurant" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJV9D3RL0NREARl1T2uWGpOn0" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <iframe class="map" title="NamiVels — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=NamiVels,+Europe+Square,+Tbilisi&amp;output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer class="demo-bar"><span data-ka="დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე." data-ru="Демо-концепт, подготовлен Codenger. Удалим по первой просьбе.">დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე.</span></footer>
+
+<div class="sticky">
+  <a href="tel:+995598022626" data-ka="დაჯავშნა" data-ru="Бронь">დაჯავშნა</a>
+  <a class="wa" href="https://wa.me/995598022626" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<div class="print-card" aria-hidden="true"><div class="pc"><div class="n">NamiVels</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div><div class="pc"><div class="n">NamiVels</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div><div class="pc"><div class="n">NamiVels</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div><div class="pc"><div class="n">NamiVels</div><div class="t">მენიუ · Меню</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" defer></script>
+<script>
+(function(){
+  // Меню из data/namivels.json: [ka, ru, [[название, цена, 1 = цена с фото меню 10.2026], ...]]. Названия блюд не переводятся.
+  var M=[
+  ["ხინკალი","Хинкали",[["ხინკალი ქალაქური 10 ცალი","20"],["ხინკალი ქალაქური 20 ცალი","37"],["ხინკალი ქალაქური 30 ცალი","55"],["ხინკალი მთიულური 10 ცალი","20"],["ხინკალი მთიულური 20 ცალი","37"],["ხინკალი მთიულური 30 ცალი","55"],["ხინკალი საქონლის 10 ცალი","22"],["ხინკალი საქონლის 20 ცალი","42"],["ხინკალი კარტოფილის 10 ცალი","17"],["ხინკალი ქამა სოკოს 10 ცალი","20"],["ხინკალი ყველის 10 ცალი","22"]]],
+  ["ხორცის ცივი კერძები","Холодные мясные блюда",[["წიწილი სოფლის შემწვარი","30"],["ბურვაკი მოხარშული","20"],["ხბოს ბეჭ-კანჭი მოხარშული","20"],["გოჭის კუჭმაჭი ნიგვზით","20"],["ტაბაკა","30"],["დედალი მოხარშული","40"],["საქონლის ენა მოხარშული","22"],["ქართული ხორცის დაფა","55"]]],
+  ["ცომეული","Выпечка / хачапури",[["ხაჭაპური იმერული","20"],["ლობიანი","16"],["ხაჭაპური სამეფო","30"],["ხაჭაპური მეგრული","25"],["აჭარული ხაჭაპური","22"],["ჭვიშტარი","8"],["ლობიანი შაშხით","18"],["გუნდა ხაჭაპური","22"],["პური","4"],["ხაჭაპური შამფურზე","24"],["მჭადი","4"],["ხაჭაპური „პანორამა“","35",1]]],
+  ["მაყალი","Мангал",[["ღორის მწვადი","20"],["ქათმის მწვადი","17"],["ბოსტნეულის მწვადი","20"],["ქაბაბი შერეული ლავაშით","20"],["ხბოს მწვადი მაყალზე","30"],["მწვადის ასორტი","60"],["ღორის სუკის მწვადი","30"],["ქაბაბი სულგუნით","23"],["ღორის ნეკნის მწვადი","25"],["ღორის ღვიძლი ბადექონში","25"]]],
+  ["სალათები","Салаты",[["სალათი ცეზარი ქათმის მკერდის","25"],["მწვანე სალათი","21"],["ქათმის მკერდის სალათი","20"],["კრევეტების სალათი","30"],["სოკოს სალათი","15"],["კიტრი-პომიდვრის სალათი","12"],["კრაბის სალათი","15"],["კიტრი-პომიდვრის სალათი ნიგვზით","15"],["სალათი ცეზარი ბეკონით","25"],["საქონლის ენის სალათი","15"],["ბერძნული სალათი","22"]]],
+  ["ცივი საუზმე","Холодные закуски",[["შემწვარი ბადრიჯანი ნივრით","12"],["ზეთისხილი შავი","10"],["ისპანახი ნიგვზით","12"],["ნადუღი სულგუნის ფირფიტებში","10"],["ყველი სულგუნი","15"],["ყველი სულგუნი შებოლილი","16"],["შემწვარი ბადრიჯანი ნიგვზით","15"],["მჟავეულის ასორტი ( შედგენილობა შეიძლება შეიცვალოს სეზონის მიხედვით)","15"],["ბრუსკეტა პომიდვრით","25"],["იმერული ყველი","12"],["გებჟალია","22"],["ფხალის ასორტი","22"],["ქართული ყველის დაფა","40"]]],
+  ["ძირითადი კერძები","Основные блюда",[["სოკოს ჩაშუშული","18",1],["ლობიო ქოთანში","13"],["აფხაზურა","18"],["ქათამი შქმერულად","38",1],["ხბოს ჩაშუშული","25"],["ქათმის ფრთები ბარბექიუს სოუსით","20"],["ოჯახური ქათმის ხორცით","19",1],["ხბოს ჩაქაფული","32",1],["კანჭის დაფა დიდი 6 პერსონაზე","150"],["ხაშლამა საქონლის","48"],["ქათმის გულ-ღვიძლი","12"],["ქამა სოკო კეცზე","14"],["ტოლმა ვაზის ფოთოლში","18",1],["საქონლის ოსტრი","19"],["წიწილი მწვანე ტყემალში","35",1],["ბურვაკის ნეკნის დაფა + კარტოფილის ფრი + კეჩუპი","35"],["ოჯახური ქამა სოკოთი","18"],["წიწილი წითელ ტყემალში","27"],["ხბოს ჯიგარი","18"],["ხბოს ნეკნი აჯიკით","35"],["სოკოს ჩაქაფული","15"],["ქამა სოკო კეცზე სულგუნით","18"],["წიწილი ნიორწვენში","35",1],["კანჭის დაფა პატარა 4 პერსონაზე","100"],["კუპატი","18"],["ხბოს მწვადი კეცზე","38"],["სულგუნი კეცზე","17"],["ოჯახური ღორის ხორცით","22",1],["ოჯახური ხბოს ხორცით","35",1]]],
+  ["წვნიანი კერძები","Супы",[["სოკოს კრემ-სუპი","18"],["თათარიახლი","17"],["სუპ-ხარჩო","17"],["სოკოს წვნიანი","14"],["ჩიხირთმა","15"],["პელმენი ქოთანში","18"],["გოგრის კრემ-სუპი","20"],["საცივი დედლის","35"],["მეგრული ხარჩო","28"]]],
+  ["სოუსები","Соусы",[["ბაჟე","7"],["ტყემალი","3"],["მექსიკური სოუსი","4"],["ტომატის საწებელი","3"],["ნაშარაბი","3"],["აჯიკა","5"],["კეჩუპი","3"]]],
+  ["თევზეული","Рыба",[["თევზი ქინ-ძმარში","25"],["კალმახი შემწვარი","25"],["კალმახი გრილზე შემწვარი","23"],["შებოლილი ორაგულის ფილე","45"]]],
+  ["აპეტაიზერები","Закуски / гарниры",[["ნივრიანი პური","10"],["კარტოფილი ბოსტნეულით","16"],["კარტოფილი მექსიკურად+ მექსიკური სოუსი","17"],["ბრინჯი ბოსტნეულით","16"],["მოცარელას ბურთულები","10"],["კარტოფილი ოჯახურად","15"],["კარტოფილის ფრი ყველით+კეჩუპი","15"],["ლავაშის ჩიფსები","10"],["კარტოფილის ფრი+კეჩუპი","10.80"]]],
+  ["პიცა","Пицца",[["პიცა პეპერონი","30"],["პიცა დი რომა","37"],["პიცა 4 ყველით","35"],["პიცა მარგარიტა","25"],["პიცა ვეგანური","28"]]]
+  ];
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e}
+  function dual(e,ka,ru){e.setAttribute("data-ka",ka);e.setAttribute("data-ru",ru);e.textContent=ka;return e}
+  var paper=document.getElementById("paper"),tabs=document.getElementById("tabs");
+  M.forEach(function(s,i){
+    var b=el("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-controls","m"+i);b.setAttribute("aria-selected",i===0);
+    dual(b,s[0],s[1]);tabs.appendChild(b);
+    var p=el("div","panel");p.id="m"+i;p.setAttribute("role","tabpanel");if(i)p.hidden=true;
+    var h=el("div","panel-head");
+    h.appendChild(dual(el("span","note"),"მენიუს მიხედვით Google Maps-ზე","по меню в Google Maps"));
+    if(s[2].some(function(x){return x[2]}))h.appendChild(dual(el("span","note"),"† — ფასი მენიუს ფოტოდან, ოქტომბერი 2026","† — цена с фото меню, октябрь 2026"));
+    p.appendChild(h);
+    s[2].forEach(function(x){
+      var r=el("div","item");r.appendChild(el("b","",x[0]));r.appendChild(el("i"));
+      if(x[1]){var pr=el("span","price",x[1]+" ₾");if(x[2]){var u=el("sup","","†");u.title="по меню на октябрь 2026";pr.appendChild(u)}r.appendChild(pr)}
+      else{r.appendChild(dual(el("span","ask"),"ფასი — დააზუსტეთ","Цена — уточняйте"));}
+      p.appendChild(r);
+    });
+    paper.appendChild(p);
+  });
+
+  var WA={ka:"გამარჯობა! მინდა მაგიდის დაჯავშნა NamiVels-ში.",ru:"Здравствуйте! Хочу забронировать столик в NamiVels."};
+  var OPEN={ka:["ღიაა {t}-მდე","დაკეტილია · გაიხსნება {t}-ზე"],ru:["Открыто до {t}","Закрыто · откроется в {t}"]};
+  var MORE={ka:["სრულად","აკეცვა"],ru:["Читать полностью","Свернуть"]};
+  var lang="ka";
+  function setLang(l){
+    lang=l;document.documentElement.lang=l;
+    try{localStorage.setItem("lang",l)}catch(e){}
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    document.querySelectorAll("[data-ka]").forEach(function(el){var v=el.getAttribute("data-"+l);if(v!==null)el.textContent=v});
+    document.querySelectorAll(".wa").forEach(function(a){a.href="https://wa.me/995598022626?text="+encodeURIComponent(WA[l])});
+    document.querySelectorAll(".rev .more").forEach(function(b){b.textContent=MORE[l][b.closest(".rev").classList.contains("open")?1:0]});
+    openNow();
+  }
+  // Часы из карточки: ежедневно 09:00 — 23:00. Время Тбилиси UTC+4.
+  function openNow(){
+    var d=new Date(Date.now()+(new Date().getTimezoneOffset()+240)*60000);
+    var m=d.getHours()*60+d.getMinutes();var on=m>=540&&m<1380;
+    var e=document.getElementById("open");e.classList.toggle("closed",!on);
+    document.getElementById("open-t").textContent=OPEN[lang][on?0:1].replace("{t}",on?"23:00":"09:00");
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+    document.querySelectorAll(".panel").forEach(function(p){p.hidden=p.id!==b.getAttribute("aria-controls")});
+  }});
+  document.querySelectorAll(".rev").forEach(function(r){
+    var p=r.querySelector("p"),b=r.querySelector(".more");
+    if(p.scrollHeight<=p.clientHeight+2){b.remove();return}
+    b.onclick=function(){r.classList.toggle("open");b.textContent=MORE[lang][r.classList.contains("open")?1:0]};
+  });
+  var saved;try{saved=localStorage.getItem("lang")}catch(e){}
+  setLang(saved&&OPEN[saved]?saved:"ka");
+  setInterval(openNow,60000);
+  // QR на меню этой страницы (генерация в браузере, без внешних сервисов)
+  window.addEventListener("load",function(){
+    if(!window.qrcode){document.getElementById("qr").textContent="QR";return}
+    var qr=qrcode(0,"M");qr.addData(location.href.split("#")[0]+"#menu");qr.make();
+    var svg=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
+    document.getElementById("qr").innerHTML=svg;
+    document.querySelectorAll(".pc .q").forEach(function(q){q.innerHTML=svg});
+  });
+  document.getElementById("print").onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>

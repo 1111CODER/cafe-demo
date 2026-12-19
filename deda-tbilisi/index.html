@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="resto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DEDA Tbilisi · ქართული რესტორანი, თბილისი</title>
+<meta name="description" content="DEDA Tbilisi — რესტორანი თბილისში: ქართული სახლის სამზარეულო, გრილი. მენიუ, ფოტოები, შეფასებები, მაგიდის დაჯავშნა.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Georgian:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Стиль «меню ресторана» (не как у автосервисов): арочное фото, засечные заголовки по центру, меню на бумажной карте с точками до цены, отзывы-цитаты, прямоугольные кнопки.
+   data-theme="resto" — ресторан (тёмный с золотом), data-theme="cafe" — кафе/кофейня/пекарня (сливочный, бордовый, горчичный). */
+:root{--max:1140px;--serif:"Cormorant Garamond","Noto Serif Georgian",Georgia,serif;--sans:"Noto Sans Georgian","Noto Sans",system-ui,sans-serif}
+[data-theme="resto"]{--bg:#1b1416;--bg2:#221a1c;--ink:#f2e8d8;--muted:#b9a993;--line:#3e3032;--gold:#c8a15a;--gold-ink:#1b1416;--paper:#f5eddd;--paper-ink:#2a1d18;--paper-muted:#7d6a5b;--paper-line:#d9c7a7;--wine:#7a2533}
+[data-theme="cafe"]{--bg:#f7f0e3;--bg2:#f1e6d2;--ink:#2b1a17;--muted:#7a625a;--line:#e1cfb3;--gold:#b8862b;--gold-ink:#fff;--paper:#fffdf8;--paper-ink:#2b1a17;--paper-muted:#7a625a;--paper-line:#e8d8bd;--wine:#7b1e2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.sc{font:600 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:12px;margin:16px auto}
+.orn::before,.orn::after{content:"";height:1px;width:56px;background:currentColor;opacity:.6}
+.note{color:var(--muted);font-size:13px}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font:italic 600 28px/1 var(--serif);color:var(--gold);text-decoration:none;flex:1}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--gold)}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px/1 var(--sans);letter-spacing:.1em;padding:8px 7px;cursor:pointer;border-bottom:1.5px solid transparent}
+.lang button[aria-pressed="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* первый экран: текст + арочное фото */
+.hero{padding:34px 0 46px}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.hero-text{text-align:center}
+.hero h1{font:italic 600 clamp(64px,16vw,124px)/.9 var(--serif);color:var(--ink);margin:10px 0 0}
+.alt-name{font:500 20px/1.4 "Noto Serif Georgian",serif;color:var(--muted);margin-top:4px}
+.facts{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 0;font-size:14px}
+.stars{color:var(--gold);letter-spacing:1px}
+.open{display:inline-flex;align-items:center;gap:7px}
+.open i{width:7px;height:7px;border-radius:50%;background:#6fcf8f}
+.open.closed i{background:#e0a050}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:2px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);cursor:pointer;background:none;color:var(--ink)}
+.btn:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
+.btn-gold:hover{background:color-mix(in srgb,var(--gold) 88%,#fff)}
+.hero-pic{position:relative;max-width:440px;width:86%;margin:0 auto}
+.hero-pic::before{content:"";position:absolute;inset:-12px -12px 12px 12px;border:1px solid var(--gold);border-radius:999px 999px 0 0;opacity:.7}
+.hero-pic img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:35% 50%;border-radius:999px 999px 0 0}
+
+section{padding:70px 0}
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(38px,6vw,56px);margin-top:8px}
+.head .note{margin-top:2px}
+
+/* меню: бумажная карта */
+.popular{text-align:center;font:italic 500 20px/1.6 var(--serif);color:var(--muted);max-width:760px;margin:0 auto 30px}
+.popular b{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;font-style:normal}
+.popular span:not(:last-child)::after{content:" · ";color:var(--gold)}
+.paper{background:var(--paper);color:var(--paper-ink);max-width:820px;margin:0 auto;padding:26px 20px 30px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.paper::before{content:"";position:absolute;inset:8px;border:1px solid var(--paper-line);pointer-events:none}
+.tabs{display:flex;gap:4px 18px;overflow-x:auto;justify-content:flex-start;padding:4px 6px 12px;margin-bottom:6px;border-bottom:1px solid var(--paper-line);scrollbar-width:none;position:relative}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:var(--paper-muted);font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--wine);border-bottom-color:var(--wine)}
+.panel{padding:6px 6px 0;position:relative}
+.panel[hidden]{display:none}
+.panel-head{text-align:center;padding:16px 0 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.panel-head .note{color:var(--paper-muted);font-style:italic}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.item b{font:600 21px/1.25 var(--serif)}
+.item i{flex:1;min-width:14px;border-bottom:1.5px dotted var(--paper-line);transform:translateY(-5px)}
+.price{font:700 20px/1 var(--serif);color:var(--wine);white-space:nowrap}
+.ask{font-size:12px;color:var(--paper-muted);white-space:nowrap}
+.demo-tag{display:inline-block;font:600 11px/1.4 var(--sans);color:var(--paper-muted);border:1px dashed var(--paper-muted);padding:2px 8px}
+.qr-box{display:grid;gap:18px;align-items:center;justify-items:center;text-align:center;max-width:820px;margin:28px auto 0;padding:24px;border:1px solid var(--line)}
+.qr-box h3{font-size:30px}
+.qr-box p{margin:8px 0 16px;color:var(--muted);max-width:460px}
+.qr{background:#fff;padding:10px;width:156px;height:156px;display:grid;place-items:center;color:#555;font-size:12px}
+.qr svg{width:100%;height:100%}
+
+/* удобства: список */
+.attrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:900px;margin:0 auto}
+.attr{display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.attr svg{flex:none;color:var(--gold)}
+@media(max-width:560px){.attrs{grid-template-columns:1fr}}
+
+/* галерея: колонки */
+#gallery{background:var(--bg2)}
+.gallery{columns:2;column-gap:10px}
+.gallery img{width:100%;height:auto;margin:0 0 10px;break-inside:avoid}
+
+/* отзывы-цитаты */
+.reviews{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.rev{flex:0 0 86%;scroll-snap-align:start;padding:6px 4px;display:flex;flex-direction:column}
+.rev::before{content:"\201C";font:600 70px/.7 var(--serif);color:var(--gold);height:34px}
+.rev p{margin:6px 0 12px;font:italic 500 19px/1.5 var(--serif);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.rev.open p{display:block}
+.rev .more{align-self:flex-start;background:none;border:0;color:var(--gold);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:0 0 12px;cursor:pointer}
+.rev footer{margin-top:auto;display:flex;gap:10px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rev footer .stars{letter-spacing:0;font-size:12px}
+.lang-pill{border:1px solid var(--line);padding:3px 6px;letter-spacing:.08em}
+
+.example{max-width:820px;margin:0 auto;border:1px dashed var(--line);padding:22px;text-align:center;color:var(--muted)}
+.example h3{font-size:24px;color:var(--ink)}
+.example ul{list-style:none;margin:10px 0 0;padding:0}
+.example li{display:inline}
+.example li:not(:last-child)::after{content:" · "}
+
+/* контакты */
+.info{display:grid;gap:22px;align-items:stretch}
+.card{border:1px solid var(--line);padding:24px;text-align:center}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row span{display:block}
+.row span:first-child{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.row span:last-child{font:500 20px/1.35 var(--serif)}
+.map{border:0;width:100%;min-height:320px;height:100%;filter:sepia(.25) saturate(.8)}
+
+.demo-bar{background:#0f0b0c;color:#bba98f;font-size:13px;text-align:center;padding:18px 20px 80px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--gold);background:var(--bg)}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:56px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.sticky a:first-child{background:var(--gold);color:var(--gold-ink)}
+.sticky a:last-child{color:var(--gold)}
+
+.print-card{display:none}
+
+@media (min-width:860px){
+  .nav{display:flex}
+  .hero{padding:56px 0 70px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}
+  .hero-text{text-align:left}
+  .cta{justify-content:flex-start}
+  .facts{flex-direction:row;flex-wrap:wrap;gap:6px 0}
+  .facts>span{padding:0 14px;border-left:1px solid var(--line)}
+  .facts>span:first-child{padding-left:0;border-left:0}
+  .hero .orn{justify-content:flex-start}
+  .hero .orn::before{display:none}
+  .paper{padding:44px 54px 48px}
+  .tabs{flex-wrap:wrap;justify-content:center;overflow:visible}
+  .qr-box{grid-template-columns:auto 1fr;text-align:left;justify-items:start}
+  .gallery{columns:3}
+  .reviews{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .rev{padding:0 28px;border-left:1px solid var(--line)}
+  .rev:first-child{border-left:0;padding-left:0}
+  .rev:nth-child(4){border-left:0;padding-left:0}
+  .rev:nth-child(n+4){margin-top:34px}
+  .info{grid-template-columns:1fr 1.2fr}
+  .sticky{display:none}
+  .demo-bar{padding-bottom:18px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#000}
+  body>*:not(.print-card){display:none!important}
+  .print-card{display:grid!important;grid-template-columns:1fr 1fr;gap:10mm}
+  .pc{border:1px solid #b08d4f;padding:8mm;text-align:center;break-inside:avoid}
+  .pc .n{font:italic 600 30pt/1 "Cormorant Garamond",serif}
+  .pc .q{width:48mm;height:48mm;margin:5mm auto}
+  .pc .q svg{width:100%;height:100%}
+  .pc .t{font:10pt/1.5 "Noto Sans Georgian","Noto Sans",sans-serif}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">DEDA</a>
+  <nav class="nav">
+    <a href="#menu" data-ka="მენიუ" data-ru="Меню" data-en="Menu">მენიუ</a>
+    <a href="#gallery" data-ka="ფოტოები" data-ru="Фото" data-en="Photos">ფოტოები</a>
+    <a href="#reviews" data-ka="შეფასებები" data-ru="Отзывы" data-en="Reviews">შეფასებები</a>
+    <a href="#contacts" data-ka="კონტაქტი" data-ru="Контакты" data-en="Contacts">კონტაქტი</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="ka" aria-pressed="true">KA</button><button type="button" data-l="ru" aria-pressed="false">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <div class="sc"><span data-ka="რესტორანი · ქართული სახლის სამზარეულო, გრილი" data-ru="Ресторан · грузинская домашняя кухня, гриль" data-en="Restaurant · Georgian home cooking, grill">რესტორანი · ქართული სახლის სამზარეულო, გრილი</span></div>
+    <h1>DEDA</h1>
+    <div class="alt-name">Tbilisi</div>
+    <div class="orn">✦</div>
+    <div class="facts">
+      <span><span class="stars" aria-hidden="true">★</span> <b>4,6</b> · <span data-ka="713 შეფასება Google-ზე" data-ru="713 отзывов в Google" data-en="713 Google reviews">713 შეფასება Google-ზე</span></span>
+      <span class="open" id="open"><i></i><span id="open-t">12:00 — 00:00</span></span>
+      <span data-ka="30–80 ₾ ერთ ადამიანზე" data-ru="30–80 ₾ на человека" data-en="30–80 ₾ per person">30–80 ₾ ერთ ადამიანზე</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="tel:+995511292113" data-ka="მაგიდის დაჯავშნა" data-ru="Забронировать столик" data-en="Book a table">მაგიდის დაჯავშნა</a>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Arutin%20Saiatnova%20St%2012%2C%20Tbilisi&amp;destination_place_id=ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" data-ka="როგორ მოვიდეთ" data-ru="Как добраться" data-en="Directions">როგორ მოვიდეთ</a>
+      <a class="btn" href="https://www.instagram.com/deda.tbilisi" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="hero-pic"><img src="img/interior_03.jpg" alt="DEDA Tbilisi — interior" fetchpriority="high"></div>
+</div></section>
+
+<section id="menu" style="padding-top:30px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="მენიუ" data-ru="Меню" data-en="Menu">მენიუ</div><h2 data-ka="რას ვამზადებთ" data-ru="Что у нас готовят" data-en="What we cook">რას ვამზადებთ</h2>
+  <div class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</div></div>
+
+  <div class="popular">
+    <b data-ka="პოპულარული" data-ru="Популярное" data-en="Popular">პოპულარული</b>
+    <span data-ka="მწვადი და ქაბაბი" data-ru="Мцвади и кебабы" data-en="Mtsvadi &amp; kebab">მწვადი და ქაბაბი</span>
+    <span data-ka="ხარჩო" data-ru="Харчо" data-en="Kharcho">ხარჩო</span>
+    <span data-ka="ქართული სალათი" data-ru="Грузинский салат" data-en="Georgian salad">ქართული სალათი</span>
+  </div>
+
+  <div class="paper">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-controls="m0" aria-selected="true" data-ka="წასახემსებელი და გარნირი" data-ru="Закуски и гарниры" data-en="Starters &amp; sides">წასახემსებელი და გარნირი</button>
+      <button type="button" role="tab" aria-controls="m1" aria-selected="false" data-ka="სალათები" data-ru="Салаты" data-en="Salads">სალათები</button>
+      <button type="button" role="tab" aria-controls="m2" aria-selected="false" data-ka="წვნიანები და ძირითადი კერძები" data-ru="Супы и основные блюда" data-en="Soups &amp; mains">წვნიანები და ძირითადი კერძები</button>
+      <button type="button" role="tab" aria-controls="m3" aria-selected="false" data-ka="გრილი" data-ru="Гриль" data-en="Grill">გრილი</button>
+      <button type="button" role="tab" aria-controls="m4" aria-selected="false" data-ka="სოუსები და პური" data-ru="Соусы и хлеб" data-en="Sauces &amp; bread">სოუსები და პური</button>
+      <button type="button" role="tab" aria-controls="m5" aria-selected="false" data-ka="დესერტები" data-ru="Десерты" data-en="Desserts">დესერტები</button>
+      <button type="button" role="tab" aria-controls="m6" aria-selected="false" data-ka="უალკოჰოლო სასმელები" data-ru="Безалкогольные напитки" data-en="Soft drinks">უალკოჰოლო სასმელები</button>
+      <button type="button" role="tab" aria-controls="m7" aria-selected="false" data-ka="ლუდი და სიდრი" data-ru="Пиво и сидр" data-en="Beer &amp; cider">ლუდი და სიდრი</button>
+      <button type="button" role="tab" aria-controls="m8" aria-selected="false" data-ka="წითელი ღვინო, ჭიქით" data-ru="Красное вино по бокалу" data-en="Red wine by the glass">წითელი ღვინო, ჭიქით</button>
+      <button type="button" role="tab" aria-controls="m9" aria-selected="false" data-ka="წითელი ღვინო, ბოთლი" data-ru="Красное вино, бутылка" data-en="Red wine, bottle">წითელი ღვინო, ბოთლი</button>
+      <button type="button" role="tab" aria-controls="m10" aria-selected="false" data-ka="თეთრი ღვინო, ჭიქით" data-ru="Белое вино по бокалу" data-en="White wine by the glass">თეთრი ღვინო, ჭიქით</button>
+      <button type="button" role="tab" aria-controls="m11" aria-selected="false" data-ka="თეთრი ღვინო, ბოთლი" data-ru="Белое вино, бутылка" data-en="White wine, bottle">თეთრი ღვინო, ბოთლი</button>
+      <button type="button" role="tab" aria-controls="m12" aria-selected="false" data-ka="ცქრიალა ღვინო" data-ru="Игристое вино" data-en="Sparkling wine">ცქრიალა ღვინო</button>
+      <button type="button" role="tab" aria-controls="m13" aria-selected="false" data-ka="ჭაჭა და არაყი" data-ru="Чача и водка" data-en="Chacha &amp; vodka">ჭაჭა და არაყი</button>
+    </div>
+
+    <div class="panel" id="m0" role="tabpanel"><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>Pkhali Mix</b><i></i><span class="price">25 ₾</span></div>
+      <div class="item"><b>Pickles Mix</b><i></i><span class="price">18 ₾</span></div>
+      <div class="item"><b>French Fries</b><i></i><span class="price">15 ₾</span></div>
+      <div class="item"><b>Mexican Potato</b><i></i><span class="price">15 ₾</span></div>
+      <div class="item"><b>Tolma</b><i></i><span class="price">25 ₾</span></div>
+      <div class="item"><b>Eggplant Rolls</b><i></i><span class="price">23 ₾</span></div>
+      <div class="item"><b>Suluguni Cheese</b><i></i><span class="price">18 ₾</span></div>
+      <div class="item"><b>Georgian Cheese Plate</b><i></i><span class="price">40 ₾</span></div>
+      <div class="item"><b>Fried Suluguni Cheese</b><i></i><span class="price">25 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m1" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>Georgian Salad</b><i></i><span class="price">20 ₾</span></div>
+      <div class="item"><b>Georgian Salad with Walnuts</b><i></i><span class="price">24 ₾</span></div>
+      <div class="item"><b>Green Salad</b><i></i><span class="price">20 ₾</span></div>
+      <div class="item"><b>Jonjoli Salad</b><i></i><span class="price">20 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m2" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="demo-tag" data-ka="დემო: აქ იქნება თქვენი ფასები" data-ru="демо: здесь будут ваши цены" data-en="demo: your prices will be here">დემო: აქ იქნება თქვენი ფასები</span></div>
+      <div class="item"><b>Kharcho Soup</b><i></i><span class="price">20 ₾</span></div>
+      <div class="item"><b>Chikhirtma Soup</b><i></i><span class="price">19 ₾</span></div>
+      <div class="item"><b>Chakapuli</b><i></i><span class="price">45 ₾</span></div>
+      <div class="item"><b>Salmon with bazhe</b><i></i><span class="price">45 ₾</span></div>
+      <div class="item"><b>Bazhe With Chicken</b><i></i><span class="price">40 ₾</span></div>
+      <div class="item"><b>Lobio</b><i></i><span class="price">23 ₾</span></div>
+      <div class="item"><b>Ketsi Fried Mushrooms</b><i></i><span class="price">18 ₾</span></div>
+      <div class="item"><b>Fried Mushrooms &amp; Ajika</b><i></i><span class="price">20 ₾</span></div>
+      <div class="item"><b>Fried Chiken Hearts &amp; Livers</b><i></i><span class="ask" data-ka="ფასი — დააზუსტეთ" data-ru="Цена — уточняйте" data-en="Price on request">ფასი — დააზუსტეთ</span></div>
+      <div class="item"><b>Chashushuli</b><i></i><span class="price">30 ₾</span></div>
+      <div class="item"><b>Pork Ojakhuri</b><i></i><span class="price">30 ₾</span></div>
+      <div class="item"><b>Khashlama</b><i></i><span class="price">35 ₾</span></div>
+      <div class="item"><b>Tapak Chiken &amp; Blackberry sauce</b><i></i><span class="price">40 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m3" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>DEDA Mix (everything grilled on a big plate)</b><i></i><span class="price">135 ₾</span></div>
+      <div class="item"><b>Pork Mtsvadi</b><i></i><span class="price">25 ₾</span></div>
+      <div class="item"><b>Chicken Mtsvadi</b><i></i><span class="price">22 ₾</span></div>
+      <div class="item"><b>Abkhazura</b><i></i><span class="price">23 ₾</span></div>
+      <div class="item"><b>Chicken &amp; Pork Kabab</b><i></i><span class="price">21 ₾</span></div>
+      <div class="item"><b>Beef &amp; Pork Kabab</b><i></i><span class="price">23 ₾</span></div>
+      <div class="item"><b>Lamb Kabab</b><i></i><span class="price">30 ₾</span></div>
+      <div class="item"><b>Lamb</b><i></i><span class="price">37 ₾</span></div>
+      <div class="item"><b>Pork Steak with fries</b><i></i><span class="price">45 ₾</span></div>
+      <div class="item"><b>Kupati</b><i></i><span class="price">30 ₾</span></div>
+      <div class="item"><b>Kuchmachi</b><i></i><span class="price">27 ₾</span></div>
+      <div class="item"><b>Salmon Steak &amp; Mushrooms</b><i></i><span class="price">70 ₾</span></div>
+      <div class="item"><b>Chkmeruli</b><i></i><span class="price">36 ₾</span></div>
+      <div class="item"><b>Grilled Trout Fish</b><i></i><span class="price">23 ₾</span></div>
+      <div class="item"><b>Grilled Potato &amp; Lard</b><i></i><span class="price">12 ₾</span></div>
+      <div class="item"><b>Vegetables grill</b><i></i><span class="price">18 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m4" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>Shoti Bread</b><i></i><span class="price">4 ₾</span></div>
+      <div class="item"><b>Mchadi (Corn Bread)</b><i></i><span class="price">5 ₾</span></div>
+      <div class="item"><b>Imeretian Khachapuri</b><i></i><span class="price">23 ₾</span></div>
+      <div class="item"><b>Tkemali / Satsebeli</b><i></i><span class="price">4 ₾</span></div>
+      <div class="item"><b>Narsharab / Ajika</b><i></i><span class="price">7 ₾</span></div>
+      <div class="item"><b>Sour Cream &amp; Garlic</b><i></i><span class="price">7 ₾</span></div>
+      <div class="item"><b>Blackberry Sauce</b><i></i><span class="price">10 ₾</span></div>
+      <div class="item"><b>Bazhe Sauce</b><i></i><span class="price">19 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m5" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>Bessert</b><i></i><span class="price">9 ₾</span></div>
+      <div class="item"><b>Shu Classic / Raspberry</b><i></i><span class="price">8 ₾</span></div>
+      <div class="item"><b>Profitrole &amp; Nutella</b><i></i><span class="price">8 ₾</span></div>
+      <div class="item"><b>Eclair</b><i></i><span class="price">8 ₾</span></div>
+      <div class="item"><b>Churchxela</b><i></i><span class="price">10 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m6" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>Lemonade Borjomi</b><i></i><span class="price">7 ₾</span></div>
+      <div class="item"><b>Borjomi Sparkling Water</b><i></i><span class="price">6 ₾</span></div>
+      <div class="item"><b>Bakuriani Still Water</b><i></i><span class="price">6 ₾</span></div>
+      <div class="item"><b>Batumi Coffee</b><i></i><span class="price">6 ₾</span></div>
+      <div class="item"><b>Compote 0,25</b><i></i><span class="price">5 ₾</span></div>
+      <div class="item"><b>Compote 1L</b><i></i><span class="price">19 ₾</span></div>
+      <div class="item"><b>Homemade Lemonade 1L</b><i></i><span class="price">25 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m7" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span></div>
+      <div class="item"><b>Zedazeni Lager</b><i></i><span class="price">8 ₾</span></div>
+      <div class="item"><b>Blue Moon Wheat</b><i></i><span class="price">14 ₾</span></div>
+      <div class="item"><b>Dry Apple Cider</b><i></i><span class="price">11 ₾</span></div>
+      <div class="item"><b>Cherry Cider (0,375)</b><i></i><span class="price">17 ₾</span></div>
+      <div class="item"><b>Winera Wine-Based Drink (0,33) 5% alc</b><i></i><span class="price">12 ₾</span></div>
+      <div class="item"><b>Estrella Alco-Free (0,33)</b><i></i><span class="price">12 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m8" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="note" data-ka="150 / 500 / 1000 მლ" data-ru="150 / 500 / 1000 мл" data-en="150 / 500 / 1000 ml">150 / 500 / 1000 მლ</span></div>
+      <div class="item"><b>Saperavi (dry)</b><i></i><span class="price">8 | 21 | 38 ₾</span></div>
+      <div class="item"><b>Mukuzani (dry)</b><i></i><span class="price">10 | 28 | 48 ₾</span></div>
+      <div class="item"><b>Kindzmarauli (sweet)</b><i></i><span class="price">10 | 28 | 48 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m9" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="note" data-ka="ბოთლი 0,75 ლ" data-ru="бутылка 0,75 л" data-en="bottle 0.75 l">ბოთლი 0,75 ლ</span></div>
+      <div class="item"><b>Barbale Tavkveri</b><i></i><span class="price">90 ₾</span></div>
+      <div class="item"><b>Papari Saperavi Qvevri</b><i></i><span class="price">90 ₾</span></div>
+      <div class="item"><b>Barbale Aleksandrouilu</b><i></i><span class="price">150 ₾</span></div>
+      <div class="item"><b>Barbale Shavkapito Reserv</b><i></i><span class="price">130 ₾</span></div>
+      <div class="item"><b>Chateau Buera Reserva</b><i></i><span class="price">110 ₾</span></div>
+      <div class="item"><b>Marani Zodi Dzelshavi</b><i></i><span class="price">85 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m10" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="note" data-ka="150 / 500 / 1000 მლ" data-ru="150 / 500 / 1000 мл" data-en="150 / 500 / 1000 ml">150 / 500 / 1000 მლ</span></div>
+      <div class="item"><b>Rkatsiteli Classic (dry)</b><i></i><span class="price">8 | 21 | 38 ₾</span></div>
+      <div class="item"><b>Rkatsiteli Qvevri (dry)</b><i></i><span class="price">8 | 21 | 38 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m11" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="note" data-ka="ბოთლი 0,75 ლ" data-ru="бутылка 0,75 л" data-en="bottle 0.75 l">ბოთლი 0,75 ლ</span></div>
+      <div class="item"><b>Barbale Krakhuna Qvevri</b><i></i><span class="price">85 ₾</span></div>
+      <div class="item"><b>Chateau Sighnakhi Kisi</b><i></i><span class="price">85 ₾</span></div>
+      <div class="item"><b>Spring Fields Muskat</b><i></i><span class="price">90 ₾</span></div>
+      <div class="item"><b>Disveli Estate 3 Angels Qvevri</b><i></i><span class="price">90 ₾</span></div>
+      <div class="item"><b>Marbano Rkatsiteli</b><i></i><span class="price">85 ₾</span></div>
+      <div class="item"><b>Marani Zodi Kvishkhuri Qvevri</b><i></i><span class="price">80 ₾</span></div>
+      <div class="item"><b>Barbale Late Harvest (semi-sweet)</b><i></i><span class="price">85 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m12" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="note" data-ka="ბოთლი 0,75 ლ" data-ru="бутылка 0,75 л" data-en="bottle 0.75 l">ბოთლი 0,75 ლ</span></div>
+      <div class="item"><b>Pet-Nat Welcome Chinuri</b><i></i><span class="price">85 ₾</span></div>
+      <div class="item"><b>Pet-Nat Lamiskana Extra Dry</b><i></i><span class="price">80 ₾</span></div>
+    </div>
+
+    <div class="panel" id="m13" role="tabpanel" hidden><div class="panel-head"><span class="note" data-ka="მენიუს მიხედვით, 2026 წლის სექტემბერი" data-ru="По меню на сентябрь 2026" data-en="Per the menu, September 2026">მენიუს მიხედვით, 2026 წლის სექტემბერი</span><span class="note" data-ka="ჭაჭა: 50 / 250 / 500 მლ" data-ru="Чача: 50 / 250 / 500 мл" data-en="Chacha: 50 / 250 / 500 ml">ჭაჭა: 50 / 250 / 500 მლ</span></div>
+      <div class="item"><b>Deda Grape Chacha</b><i></i><span class="price">6 | 25 | 45 ₾</span></div>
+      <div class="item"><b>Chacha Honey</b><i></i><span class="price">6 | 25 | 45 ₾</span></div>
+      <div class="item"><b>Chacha Peach</b><i></i><span class="price">6 | 25 | 45 ₾</span></div>
+      <div class="item"><b>Noe Herbal Digestif (35% alc)</b><i></i><span class="price">12 ₾</span></div>
+      <div class="item"><b>Deda Homemade Liquor (20% alc)</b><i></i><span class="price">6 ₾</span></div>
+      <div class="item"><b>Kirke Vodka (Georgia)</b><i></i><span class="price">10 ₾</span></div>
+      <div class="item"><b>Vodka Onegin</b><i></i><span class="price">12 ₾</span></div>
+    </div>
+  </div>
+
+  <div class="qr-box">
+    <div class="qr" id="qr" aria-label="QR"><span data-ka="QR იტვირთება…" data-ru="QR загружается…" data-en="Loading QR…">QR იტვირთება…</span></div>
+    <div>
+      <h3 data-ka="QR-მენიუ მაგიდებისთვის" data-ru="QR-меню для столов" data-en="QR menu for tables">QR-მენიუ მაგიდებისთვის</h3>
+      <p data-ka="სტუმარი ასკანერებს QR-ს და ხედავს ამ მენიუს ქართულად, რუსულად ან ინგლისურად." data-ru="Гость сканирует QR и видит это меню на грузинском, русском или английском." data-en="Guests scan the QR and see this menu in Georgian, Russian or English.">სტუმარი ასკანერებს QR-ს და ხედავს ამ მენიუს ქართულად, რუსულად ან ინგლისურად.</p>
+      <button class="btn" type="button" id="print" data-ka="QR-ის დაბეჭდვა მაგიდებისთვის" data-ru="Распечатать QR для столов" data-en="Print QR for tables">QR-ის დაბეჭდვა მაგიდებისთვის</button>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="მომსახურება" data-ru="Удобства" data-en="Amenities">მომსახურება</div><h2 data-ka="რა გელით" data-ru="Что вас ждёт" data-en="Good to know">რა გელით</h2>
+  <div class="note" data-ka="Google-ის ბარათის მიხედვით" data-ru="По карточке Google" data-en="According to Google Maps">Google-ის ბარათის მიხედვით</div></div>
+  <div class="attrs">
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 10l8-7 8 7"/></svg><span data-ka="ტერასა" data-ru="Терраса" data-en="Outdoor seating">ტერასა</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a2 2 0 0 0 2 2v8M8 3v8M12 3v18M18 3c-2 2-2 6 0 8v10"/></svg><span data-ka="კერძები დარბაზში" data-ru="Еда в заведении" data-en="Dine-in">კერძები დარბაზში</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 14H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg><span data-ka="წასაღები" data-ru="Еда навынос" data-en="Takeaway">წასაღები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3zM12 13v8M8 21h8"/></svg><span data-ka="ღვინო, ლუდი, კოქტეილები, მაგარი სასმელები" data-ru="Вино, пиво, коктейли, крепкий алкоголь" data-en="Wine, beer, cocktails, spirits">ღვინო, ლუდი, კოქტეილები, მაგარი სასმელები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg><span data-ka="ვეგეტარიანული კერძები" data-ru="Вегетарианские блюда" data-en="Vegetarian dishes">ვეგეტარიანული კერძები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M5 9V6h14v3M6 9v10h12V9"/></svg><span data-ka="ბარი" data-ru="Есть бар" data-en="Bar">ბარი</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M7 12a5 5 0 0 1 10 0M8 12v7M16 12v7"/></svg><span data-ka="უშუალო, მყუდრო და მშვიდი ატმოსფერო" data-ru="Непринуждённая, уютная, спокойная обстановка" data-en="Casual, cozy, calm atmosphere">უშუალო, მყუდრო და მშვიდი ატმოსფერო</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 1 0 0-.1M19 11a2 2 0 1 0 0-.1M12 7a2 2 0 1 0 0-.1M8 19c0-3 2-5 4-5s4 2 4 5c0 2-8 2-8 0z"/></svg><span data-ka="დიდი კომპანიებისთვის" data-ru="Большие компании" data-en="Large groups">დიდი კომპანიებისთვის</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-ka="ტურისტები" data-ru="Туристы" data-en="Tourists">ტურისტები</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"/></svg><span data-ka="მაგიდის დაჯავშნა შესაძლებელია" data-ru="Возможно бронирование" data-en="Reservations possible">მაგიდის დაჯავშნა შესაძლებელია</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20v12H2zM2 10h20"/></svg><span data-ka="ბარათით და NFC-ით გადახდა" data-ru="Оплата картой и NFC" data-en="Cards &amp; NFC">ბარათით და NFC-ით გადახდა</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2 2 0 1 0 0-.1M8 21v-7l-2-4h12l-2 4v7"/></svg><span data-ka="ბავშვებისთვის შესაფერისი" data-ru="Подходит для детей" data-en="Good for kids">ბავშვებისთვის შესაფერისი</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span data-ka="ფასიანი პარკინგი" data-ru="Платная парковка" data-en="Paid parking">ფასიანი პარკინგი</span></div>
+    <div class="attr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM12 3v18M9 12h.01M15 12h.01"/></svg><span data-ka="ტუალეტი" data-ru="Туалет" data-en="Restroom">ტუალეტი</span></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="ფოტოები" data-ru="Фото" data-en="Photos">ფოტოები</div><h2 data-ka="კერძები და ინტერიერი" data-ru="Блюда и интерьер" data-en="Food &amp; interior">კერძები და ინტერიერი</h2>
+  <div class="note" data-ka="ფოტოები Google Maps-იდან" data-ru="Фото из карточки Google Maps" data-en="Photos from Google Maps">ფოტოები Google Maps-იდან</div></div>
+  <div class="gallery"><img src="img/dish_01.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_02.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_03.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_04.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_05.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_06.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_07.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/dish_08.jpg" alt="DEDA Tbilisi — Dish" loading="lazy"><img src="img/interior_02.jpg" alt="DEDA Tbilisi — Interior" loading="lazy"><img src="img/interior_04.jpg" alt="DEDA Tbilisi — Interior" loading="lazy"><img src="img/facade_01.jpg" alt="DEDA Tbilisi — Facade" loading="lazy"></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="შეფასებები" data-ru="Отзывы" data-en="Reviews">შეფასებები</div><h2 data-ka="რას ამბობენ სტუმრები" data-ru="Что говорят гости" data-en="What guests say">რას ამბობენ სტუმრები</h2>
+  <a class="note" href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" data-ka="ყველა შეფასება Google Maps-ზე →" data-ru="Все отзывы в Google Maps →" data-en="All reviews on Google Maps →">ყველა შეფასება Google Maps-ზე →</a></div>
+  <div class="reviews"><article class="rev"><p>Unexpectedly great place, very nice vibes, good music, great service, comfortable sitting and the most important is the food that is super tasty, fresh I gues there is meal prep because the order takes a bit of time but the resolt worth every second. Highly recomend to visit the place!!!</p><button class="more" type="button"></button><footer><a href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" style="text-decoration:none">sergei k.</a><span class="lang-pill">EN</span></footer></article><article class="rev"><p>Excellent food. Excellent staff. 100% must-have in Tbilisi.</p><button class="more" type="button"></button><footer><a href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" style="text-decoration:none">Patryk T.</a><span class="lang-pill">EN</span></footer></article><article class="rev"><p>Best food we had in Tbilisi and maybe even the best food we had on all our trips! Great vibe and not crowded.</p><button class="more" type="button"></button><footer><a href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" style="text-decoration:none">Rowena H.</a><span class="lang-pill">EN</span></footer></article><article class="rev"><p>I would give even more stars for all three categories! Delicious home food, very warm service makes you feel like you are visiting your friends and on top of that, the entire atmosphere is incredible!
+Thanks a lot!</p><button class="more" type="button"></button><footer><a href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" style="text-decoration:none">Andrey S.</a><span class="lang-pill">EN</span></footer></article><article class="rev"><p>Прекрасное место!
+Отличный персонал. Но главное, это самый вкусный шашлык в Тбилиси, гарантированно, проверено многократно.</p><button class="more" type="button"></button><footer><a href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" style="text-decoration:none">Сергей Г.</a><span class="lang-pill">RU</span></footer></article><article class="rev"><p>Случайно наткнулся на этот ресторан но я вам скажу самый вкусный шашлык на углях, также их компот отличный. Советую всем найти эту локацию и посетить. Бывает такое что все занято особенно вечером.</p><button class="more" type="button"></button><footer><a href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" style="text-decoration:none">vendmax M.</a><span class="lang-pill">RU</span></footer></article></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="example">
+    <h3 data-ka="სავარაუდო ჩამონათვალი, ზუსტდება" data-ru="Примерный перечень, уточняется" data-en="Approximate list, to be confirmed">სავარაუდო ჩამონათვალი, ზუსტდება</h3>
+    <ul>
+      <li data-ka="ბანკეტები და დაბადების დღეები" data-ru="Банкеты и дни рождения" data-en="Banquets &amp; birthdays">ბანკეტები და დაბადების დღეები</li>
+      <li data-ka="კეიტერინგი" data-ru="Кейтеринг" data-en="Catering">კეიტერინგი</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="contacts" style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="sc" data-ka="კონტაქტი" data-ru="Контакты" data-en="Contacts">კონტაქტი</div><h2 data-ka="გელოდებით" data-ru="Ждём в гости" data-en="Visit us">გელოდებით</h2></div>
+  <div class="info">
+    <div class="card">
+      <div class="row"><span data-ka="სამუშაო საათები" data-ru="Часы работы" data-en="Opening hours">სამუშაო საათები</span><span data-ka="ორშაბათი 14:00 — 00:00" data-ru="Понедельник 14:00 — 00:00" data-en="Monday 14:00 — 00:00">ორშაბათი 14:00 — 00:00</span><span data-ka="სამშაბათი–კვირა 12:00 — 00:00" data-ru="Вторник–воскресенье 12:00 — 00:00" data-en="Tuesday–Sunday 12:00 — 00:00">სამშაბათი–კვირა 12:00 — 00:00</span></div>
+      <div class="row"><span data-ka="მისამართი" data-ru="Адрес" data-en="Address">მისამართი</span><span>Arutin Saiatnova St 12, Tbilisi</span></div>
+      <div class="row"><span data-ka="ტელეფონი" data-ru="Телефон" data-en="Phone">ტელეფონი</span><span><a href="tel:+995511292113">511 29 21 13</a></span></div>
+      <div class="cta">
+        <a class="btn btn-gold" href="tel:+995511292113" data-ka="დარეკვა" data-ru="Позвонить" data-en="Call">დარეკვა</a>
+        <a class="btn" href="https://www.instagram.com/deda.tbilisi" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <iframe class="map" title="DEDA Tbilisi — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Arutin+Saiatnova+St+12,+Tbilisi&amp;output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer class="demo-bar"><span data-ka="დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე." data-ru="Демо-концепт, подготовлен Codenger. Удалим по первой просьбе." data-en="Demo concept prepared by Codenger. We will remove it on first request.">დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე.</span></footer>
+
+<div class="sticky">
+  <a href="tel:+995511292113" data-ka="დაჯავშნა" data-ru="Бронь" data-en="Book">დაჯავშნა</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Arutin%20Saiatnova%20St%2012%2C%20Tbilisi&amp;destination_place_id=ChIJdzZMTwANREAR6B1yj_qLy-U" target="_blank" rel="noopener" data-ka="როგორ მოვიდეთ" data-ru="Как добраться" data-en="Directions">როგორ მოვიდეთ</a>
+</div>
+
+<div class="print-card" aria-hidden="true"><div class="pc"><div class="n">DEDA Tbilisi</div><div class="t">მენიუ · Меню · Menu</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню<br>Scan to open the menu</div></div><div class="pc"><div class="n">DEDA Tbilisi</div><div class="t">მენიუ · Меню · Menu</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню<br>Scan to open the menu</div></div><div class="pc"><div class="n">DEDA Tbilisi</div><div class="t">მენიუ · Меню · Menu</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню<br>Scan to open the menu</div></div><div class="pc"><div class="n">DEDA Tbilisi</div><div class="t">მენიუ · Меню · Menu</div><div class="q"></div><div class="t">დაასკანერეთ მენიუსთვის<br>Отсканируйте, чтобы открыть меню<br>Scan to open the menu</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous" defer></script>
+<script>
+(function(){
+  var OPEN={ka:["ღიაა {t}-მდე","დაკეტილია · გაიხსნება {t}-ზე"],ru:["Открыто до {t}","Закрыто · откроется в {t}"],en:["Open until {t}","Closed · opens at {t}"]};
+  var MORE={ka:["სრულად","აკეცვა"],ru:["Читать полностью","Свернуть"],en:["Read more","Show less"]};
+  // Часы из карточки: пн 14:00—00:00; вт—вс 12:00—00:00. Индекс = getDay() (0 = вс).
+  var OPENS=["12:00","14:00","12:00","12:00","12:00","12:00","12:00"];
+  var lang="ka";
+  function setLang(l){
+    lang=l;document.documentElement.lang=l;
+    try{localStorage.setItem("lang",l)}catch(e){}
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    document.querySelectorAll("[data-ka]").forEach(function(el){var v=el.getAttribute("data-"+l);if(v!==null)el.textContent=v});
+    document.querySelectorAll(".rev .more").forEach(function(b){b.textContent=MORE[l][b.closest(".rev").classList.contains("open")?1:0]});
+    openNow();
+  }
+  // Время Тбилиси UTC+4.
+  function openNow(){
+    var d=new Date(Date.now()+(new Date().getTimezoneOffset()+240)*60000);
+    var o=OPENS[d.getDay()],om=parseInt(o,10)*60;
+    var m=d.getHours()*60+d.getMinutes();var on=m>=om;
+    var el=document.getElementById("open");el.classList.toggle("closed",!on);
+    document.getElementById("open-t").textContent=OPEN[lang][on?0:1].replace("{t}",on?"00:00":o);
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+    document.querySelectorAll(".panel").forEach(function(p){p.hidden=p.id!==b.getAttribute("aria-controls")});
+  }});
+  document.querySelectorAll(".rev").forEach(function(r){
+    var p=r.querySelector("p"),b=r.querySelector(".more");
+    if(p.scrollHeight<=p.clientHeight+2){b.remove();return}
+    b.onclick=function(){r.classList.toggle("open");b.textContent=MORE[lang][r.classList.contains("open")?1:0]};
+  });
+  var saved;try{saved=localStorage.getItem("lang")}catch(e){}
+  setLang(saved&&OPEN[saved]?saved:"ka");
+  setInterval(openNow,60000);
+  // QR на меню этой страницы (генерация в браузере, без внешних сервисов)
+  window.addEventListener("load",function(){
+    if(!window.qrcode){document.getElementById("qr").textContent="QR";return}
+    var qr=qrcode(0,"M");qr.addData(location.href.split("#")[0]+"#menu");qr.make();
+    var svg=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
+    document.getElementById("qr").innerHTML=svg;
+    document.querySelectorAll(".pc .q").forEach(function(q){q.innerHTML=svg});
+  });
+  document.getElementById("print").onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>
